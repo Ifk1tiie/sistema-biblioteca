@@ -39,8 +39,8 @@ class StudentController extends Controller
 
     public function destroy(Student $student)
     {
-        if ($student->reservations()->whereIn('status', ['solicitada', 'aprobada', 'activa'])->exists()) {
-            return back()->with('error', 'No se puede eliminar: el estudiante tiene reservas pendientes o activas.');
+        if ($student->reservations()->exists()) {
+            return back()->with('error', 'No se puede eliminar: el estudiante tiene historial de reservas asociado.');
         }
         $student->delete();
         return redirect()->route('students.index')->with('success', 'Estudiante eliminado correctamente.');
