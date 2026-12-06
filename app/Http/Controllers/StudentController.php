@@ -53,7 +53,7 @@ class StudentController extends Controller
             'last_name' => ['required', 'string', 'max:100'],
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
             'career' => ['required', 'string', 'max:150'],
-            'email' => ['required', 'email', 'max:191', Rule::unique('students', 'email')->ignore($student?->id), Rule::unique('users', 'email')],
+            'email' => ['required', 'email', 'max:191', Rule::unique('students', 'email')->ignore($student?->id), Rule::unique('users', 'email')->ignore($student?->user_id)],
             'user_id' => ['nullable', 'integer', Rule::exists('users', 'id'), Rule::unique('students', 'user_id')->ignore($student?->id)],
         ]);
     }
