@@ -67,7 +67,7 @@ class AccountActivationController extends Controller
                 })
                 ->first();
         } else {
-            $identifier = trim($data['identifier']);
+            $identifier = strtoupper(trim($data['identifier']));
             $person = Teacher::where('employee_code', $identifier)->first();
         }
 
