@@ -12,6 +12,7 @@ class Student extends Model
         'cip',
         'document_type',
         'document_number',
+        'document_verified_at',
         'first_name',
         'last_name',
         'birth_date',
@@ -24,7 +25,10 @@ class Student extends Model
 
     protected function casts(): array
     {
-        return ['birth_date' => 'date'];
+        return [
+            'birth_date' => 'date',
+            'document_verified_at' => 'datetime',
+        ];
     }
 
     public static function documentTypes(): array
