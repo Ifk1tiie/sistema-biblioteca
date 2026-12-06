@@ -27,6 +27,12 @@ class AccountActivationController extends Controller
         $personType = $request->input('person_type');
         $documentType = $request->input('document_type');
 
+        if ($personType === 'student') {
+            $request->merge([
+                'identifier' => Student::normalizeDocumentNumber((string) $request->input('identifier', '')),
+            ]);
+        }
+
         $identifierRules = ['required', 'string', 'max:40'];
 
         if ($personType === 'student') {
