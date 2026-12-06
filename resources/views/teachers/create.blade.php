@@ -1,0 +1,1 @@
+@extends('layouts.catalog') @section('title','Nuevo docente') @section('content')<h1>Registrar docente</h1><form method="POST" action="{{ route('teachers.store') }}">@csrf @include('teachers.form')<button class="btn">Guardar</button></form>@endsection

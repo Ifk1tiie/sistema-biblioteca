@@ -80,6 +80,30 @@
             </div>
         @endif
 
+        @if ($permissions->contains('gestionar_estudiantes'))
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;">
+                <h3>Estudiantes ({{ $stats['students_count'] }})</h3><p>Registrar y consultar estudiantes.</p>
+                <a href="{{ route('students.index') }}" class="btn">Administrar estudiantes</a>
+            </div>
+        @endif
+        @if ($permissions->contains('gestionar_docentes'))
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;">
+                <h3>Docentes ({{ $stats['teachers_count'] }})</h3><p>Registrar y consultar docentes.</p>
+                <a href="{{ route('teachers.index') }}" class="btn">Administrar docentes</a>
+            </div>
+        @endif
+        @if ($permissions->contains('gestionar_reservas'))
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;">
+                <h3>Reservas ({{ $stats['reservations_count'] }})</h3><p>Gestionar reservas y devoluciones.</p>
+                <a href="{{ route('reservations.index') }}" class="btn">Administrar reservas</a>
+            </div>
+        @endif
+        @if ($permissions->contains('ver_reportes'))
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;">
+                <h3>Reportes y estadísticas</h3><p>Consultar actividad por fechas.</p>
+                <a href="{{ route('reports.index') }}" class="btn">Ver reportes</a>
+            </div>
+        @endif
         @if ($permissions->contains('gestionar_categorias'))
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px;">
                 <h3 style="margin:0 0 6px;">Categorías</h3>

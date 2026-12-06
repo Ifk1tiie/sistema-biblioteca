@@ -252,6 +252,20 @@
                     </a>
                 @endif
 
+                @if ($navPermissions->contains('gestionar_estudiantes'))
+                    <a href="{{ route('students.index') }}" class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}">Estudiantes</a>
+                @endif
+                @if ($navPermissions->contains('gestionar_docentes'))
+                    <a href="{{ route('teachers.index') }}" class="nav-link {{ request()->routeIs('teachers.*') ? 'active' : '' }}">Docentes</a>
+                @endif
+                @if ($navPermissions->contains('gestionar_reservas'))
+                    <a href="{{ route('reservations.index') }}" class="nav-link {{ request()->routeIs('reservations.*') ? 'active' : '' }}">Reservas</a>
+                @endif
+                <a href="{{ route('book-requests.index') }}" class="nav-link {{ request()->routeIs('book-requests.*') ? 'active' : '' }}">Solicitar libro</a>
+                @if ($navPermissions->contains('ver_reportes'))
+                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">Reportes</a>
+                @endif
+
                 @if ($navPermissions->contains('gestionar_usuarios'))
                     <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                         Usuarios
