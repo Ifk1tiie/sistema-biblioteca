@@ -268,6 +268,32 @@
         td { border-bottom-color: #ddcbbb; }
         tr:hover td { background: #f7eee4; }
         input, select, textarea { accent-color: #6D2932; }
+
+        /* Unifica tarjetas y elementos que ya tenían estilos inline */
+        [style*="background:#fff"], [style*="background: #fff"] {
+            background: #fffaf3 !important;
+            border-color: #ddcbbb !important;
+        }
+        [style*="color:#64748b"], [style*="color: #64748b"] { color: #76565a !important; }
+        [style*="color:#1d4ed8"], [style*="color: #1d4ed8"],
+        [style*="background:#059669"], [style*="background: #059669"] {
+            color: #fffaf3 !important;
+            background-color: #6D2932 !important;
+        }
+        input, select, textarea {
+            background-color: #fffaf3;
+            color: #561C24;
+            border-color: #C7B7A3 !important;
+            border-radius: 9px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid rgba(109,41,50,.2);
+            border-color: #6D2932 !important;
+        }
+        .page-container h1, .page-container h2, .page-container h3 { color: #561C24; }
+        .page-container p { color: #76565a; }
+        .page-container .table-wrap { border-radius: 12px; }
+
         @media (max-width: 760px) {
             .topbar { position: relative; width: 100%; height: auto; }
             .topbar-inner { height: auto; padding: 16px; }
