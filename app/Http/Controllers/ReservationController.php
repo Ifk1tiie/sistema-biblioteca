@@ -57,7 +57,7 @@ class ReservationController extends Controller
             ]);
             $book->decrement('available_copies');
             });
-        } catch (\\RuntimeException $e) {
+        } catch (\RuntimeException $e) {
             return back()->withInput()->withErrors(['book_id' => $e->getMessage()]);
         }
 
@@ -83,7 +83,7 @@ class ReservationController extends Controller
             }
             $reservation->update(['status' => $next]);
             });
-        } catch (\\RuntimeException $e) {
+        } catch (\RuntimeException $e) {
             return back()->withErrors(['status' => $e->getMessage()]);
         }
         return back()->with('success', 'Estado de la reserva actualizado.');
