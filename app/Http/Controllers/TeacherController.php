@@ -27,6 +27,10 @@ class TeacherController extends Controller
 
     private function validated(Request $request, ?Teacher $teacher = null): array
     {
+        $request->merge([
+            'employee_code' => strtoupper(trim((string) $request->input('employee_code', ''))),
+        ]);
+
         return $request->validate([
             'employee_code' => ['required', 'string', 'max:30', Rule::unique('teachers', 'employee_code')->ignore($teacher?->id)],
             'first_name' => ['required', 'string', 'max:100'],
