@@ -200,7 +200,7 @@
         <div class="form-header">
             <span class="eyebrow">Biblioteca Digital</span>
             <h1>Activar cuenta</h1>
-            <p>Ingresa los datos de tu expediente. Enviaremos un código al correo institucional registrado por la administración.</p>
+            <p>Ingresa los datos de tu expediente previamente registrado y revisado por la administración. Enviaremos un código al correo institucional guardado en tu ficha.</p>
         </div>
 
         @if (session('status'))
