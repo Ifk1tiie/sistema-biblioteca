@@ -72,7 +72,8 @@ class AccountActivationController extends Controller
         }
 
         // La respuesta es siempre igual para no revelar si el registro existe.
-        if (!$person || $person->user_id || blank($person->email)) {
+        if (!$person || $person->user_id || blank($person->email) ||
+            ($data['person_type'] === 'student' && !$person->document_verified_at)) {
             return back()->with('status', 'Si los datos corresponden a un registro habilitado, enviaremos un código al correo institucional registrado.');
         }
 
