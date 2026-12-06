@@ -275,6 +275,21 @@
             color: #76565a;
         }
 
+        /* Evita que los iconos SVG del paginador se muestren gigantes. */
+        .page-container nav[role="navigation"] svg {
+            width: 18px !important;
+            height: 18px !important;
+            max-width: 18px;
+            max-height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .page-container nav[role="navigation"] a,
+        .page-container nav[role="navigation"] span {
+            line-height: 1.4;
+        }
+
         @media (max-width: 760px) {
             .topbar {
                 position: relative;
