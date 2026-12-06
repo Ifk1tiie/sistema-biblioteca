@@ -24,11 +24,14 @@ class DatabaseSeeder extends Seeder
             'gestionar_reservas' => 'Administrar reservas y devoluciones',
             'gestionar_solicitudes' => 'Revisar solicitudes de libros',
             'ver_reportes' => 'Consultar y exportar reportes y estadísticas',
+            'ver_libros' => 'Consultar y buscar libros del catálogo',
         ];
         $permissions = collect($definitions)->map(fn ($description, $name) => Permission::firstOrCreate(['name' => $name], ['description' => $description]));
         $adminRole = Role::firstOrCreate(['name' => 'Administrador'], ['description' => 'Acceso total al panel de administración y gestión de la biblioteca']);
-        Role::firstOrCreate(['name' => 'Lector'], ['description' => 'Usuario registrado para consultar el catálogo']);
+        $readerRole = Role::firstOrCreate(['name' => 'Lector'], ['description' => 'Cuenta de estudiante para consultar el catálogo y solicitar reservas']);
         $adminRole->permissions()->syncWithoutDetaching($permissions->pluck('id'));
+        $viewBooksPermission = Permission::where('name', 'ver_libros')->first();
+        $readerRole->permissions()->syncWithoutDetaching([$viewBooksPermission->id]);
 
         $adminUser = User::firstOrCreate(['email' => 'admin@biblioteca.local'], [
             'name' => 'Admin', 'password' => Hash::make('Password123!'),
