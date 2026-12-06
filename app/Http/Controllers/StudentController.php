@@ -22,8 +22,7 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validated($request);
-        Student::create($data);
+        Student::create($this->validated($request));
         return redirect()->route('students.index')->with('success', 'Estudiante registrado correctamente.');
     }
 
@@ -54,6 +53,7 @@ class StudentController extends Controller
             'last_name' => ['required', 'string', 'max:100'],
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
             'career' => ['required', 'string', 'max:150'],
+            'email' => ['required', 'email', 'max:191', Rule::unique('students', 'email')->ignore($student?->id), Rule::unique('users', 'email')],
             'user_id' => ['nullable', 'integer', Rule::exists('users', 'id'), Rule::unique('students', 'user_id')->ignore($student?->id)],
         ]);
     }
