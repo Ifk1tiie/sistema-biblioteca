@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function () {
             hint: 'Escribe tu cédula panameña con el formato y los guiones del documento.'
         },
         cedula_e: {
-            pattern: '^E-[A-Z0-9]+(?:-[A-Z0-9]+){1,3}$',
+            pattern: '^E-[A-Z0-9-]{4,25}$',
             placeholder: 'Ejemplo: E-8-123-456',
             hint: 'Escribe tu cédula E con la letra E y los bloques separados por guiones.'
         },
