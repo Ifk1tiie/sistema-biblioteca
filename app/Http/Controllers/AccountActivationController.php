@@ -145,6 +145,7 @@ class AccountActivationController extends Controller
             $user = User::create([
                 'name' => trim($person->first_name.' '.$person->last_name),
                 'email' => $person->email,
+                'email_verified_at' => now(),
                 'password' => $data['password'],
             ]);
 
