@@ -120,8 +120,10 @@
             type="password"
             id="password"
             name="password"
+            minlength="8"
             required
         >
+        <small>Usa mínimo 8 caracteres con mayúsculas, minúsculas, números y símbolos.</small>
 
         <label>Roles del usuario</label>
 
