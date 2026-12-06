@@ -1,25 +1,25 @@
 <?php
 
-use App\\Http\\Controllers\\AuthController;
-use App\\Http\\Controllers\\BookController;
-use App\\Http\\Controllers\\BookRequestController;
-use App\\Http\\Controllers\\CategoryController;
-use App\\Http\\Controllers\\PermissionController;
-use App\\Http\\Controllers\\ReportController;
-use App\\Http\\Controllers\\ReservationController;
-use App\\Http\\Controllers\\RoleController;
-use App\\Http\\Controllers\\StudentController;
-use App\\Http\\Controllers\\TeacherController;
-use App\\Http\\Controllers\\UserController;
-use App\\Models\\Book;
-use App\\Models\\Category;
-use App\\Models\\Permission;
-use App\\Models\\Reservation;
-use App\\Models\\Role;
-use App\\Models\\Student;
-use App\\Models\\Teacher;
-use App\\Models\\User;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\BookRequestController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\UserController;
+use App\Models\Book;
+use App\Models\Category;
+use App\Models\Permission;
+use App\Models\Reservation;
+use App\Models\Role;
+use App\Models\Student;
+use App\Models\Teacher;
+use App\Models\User;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
 
