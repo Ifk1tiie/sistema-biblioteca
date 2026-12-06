@@ -1,0 +1,8 @@
+@extends('layouts.catalog') @section('title','Docentes') @section('content')
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>Docentes</h1><a class="btn" href="{{ route('teachers.create') }}">Registrar docente</a></div>
+<form method="GET" class="toolbar" style="margin:16px 0"><input name="q" value="{{ request('q') }}" placeholder="Buscar código, nombre o especialidad" style="padding:10px"><button class="btn">Buscar</button></form>
+@if(session('success'))<p>{{ session('success') }}</p>@endif
+<div style="background:white;padding:12px;border-radius:12px;overflow:auto"><table><thead><tr><th>Código</th><th>Nombre</th><th>Especialidad</th><th>Correo</th><th>Acciones</th></tr></thead><tbody>
+@forelse($teachers as $teacher)<tr><td>{{ $teacher->employee_code }}</td><td>{{ $teacher->full_name }}</td><td>{{ $teacher->specialty ?? '—' }}</td><td>{{ $teacher->email ?? $teacher->user?->email ?? '—' }}</td><td><a href="{{ route('teachers.show',$teacher) }}">Ver</a> · <a href="{{ route('teachers.edit',$teacher) }}">Editar</a> · <form method="POST" action="{{ route('teachers.destroy',$teacher) }}" style="display:inline" onsubmit="return confirm('¿Eliminar docente?')">@csrf @method('DELETE')<button class="delete">Eliminar</button></form></td></tr>
+@empty<tr><td colspan="5">No hay docentes registrados.</td></tr>@endforelse
+</tbody></table></div><div style="margin-top:16px">{{ $teachers->links() }}</div>@endsection
