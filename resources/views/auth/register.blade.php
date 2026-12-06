@@ -323,6 +323,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     personType.addEventListener('change', updateIdentityFields);
     documentType.addEventListener('change', updateIdentityFields);
+    identifier.addEventListener('input', function () {
+        identifier.value = identifier.value.toUpperCase().replace(/\\s+/g, '');
+    });
     updateIdentityFields();
 });
 </script>
