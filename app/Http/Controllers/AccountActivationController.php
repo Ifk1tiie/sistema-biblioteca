@@ -51,6 +51,10 @@ class AccountActivationController extends Controller
                 Rule::in(array_keys(Student::documentTypes())),
             ],
             'identifier' => $identifierRules,
+        ], [
+            'document_type.required_if' => 'Selecciona el tipo de documento.',
+            'document_type.in' => 'El tipo de documento seleccionado no es válido.',
+            'identifier.regex' => 'El formato del documento o código de empleado no es válido.',
         ]);
 
         if ($data['person_type'] === 'student') {
