@@ -94,8 +94,19 @@
         </select>
     </label>
 
+    <label style="display:flex;align-items:flex-start;gap:10px;font-weight:600">
+        <input
+            type="checkbox"
+            name="document_verified"
+            value="1"
+            @checked(old('document_verified', $student->document_verified_at !== null))
+            style="width:18px;height:18px;margin-top:2px"
+        >
+        <span>He comprobado el documento original y confirmo que corresponde al estudiante.</span>
+    </label>
+
     <p style="margin:0;color:#64748b;font-size:13px;line-height:1.5">
-        La validación revisa el formato del documento y evita números duplicados. El administrador debe comprobar el documento original para confirmar su autenticidad.
+        El sistema valida el formato y evita números duplicados. Marca esta casilla solamente después de revisar el documento original. El estudiante no podrá activar su cuenta hasta que la administración lo haya verificado.
     </p>
 </div>
 
