@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             cedula_e: {
                 placeholder: 'Ejemplo: E-8-123-456',
-                pattern: '^E-[A-Z0-9]+(?:-[A-Z0-9]+){1,3}$',
+                pattern: '^E-[A-Z0-9-]{4,25}$',
                 hint: 'Cédula E: escribe la letra E y los bloques del número separados por guiones.'
             },
             passport: {
