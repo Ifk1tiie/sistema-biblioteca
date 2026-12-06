@@ -94,6 +94,7 @@
         </select>
     </label>
 
+    <input type="hidden" name="document_verified" value="0">
     <label style="display:flex;align-items:flex-start;gap:10px;font-weight:600">
         <input
             type="checkbox"
