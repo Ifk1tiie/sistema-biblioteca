@@ -12,18 +12,18 @@
             --wine-light: #6D2932;
             --taupe: #C7B7A3;
             --cream: #E8D8C4;
-            --panel: #1d1113;
-            --text: #f8eee4;
-            --muted: #c7b7a3;
-            --border: rgba(232, 216, 196, .18);
-            --danger-bg: rgba(153, 27, 27, .2);
-            --danger-border: rgba(248, 113, 113, .45);
-            --danger-text: #ffd7d7;
+            --panel: #FFFAF3;
+            --text: #561C24;
+            --muted: #80616a;
+            --border: #ddcbbb;
+            --danger-bg: #f8e4e4;
+            --danger-border: #e8b9bd;
+            --danger-text: #8f1725;
         }
 
         * {
             box-sizing: border-box;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
@@ -31,68 +31,46 @@
             min-height: 100vh;
             display: grid;
             place-items: center;
-            padding: 32px 20px;
+            padding: 20px;
             color: var(--text);
-            background:
-                radial-gradient(ellipse at 18% 15%, rgba(109,41,50,.55), transparent 42%),
-                radial-gradient(ellipse at 85% 90%, rgba(86,28,36,.42), transparent 38%),
-                #120d0e;
+            background: var(--cream);
         }
 
         .auth-shell {
             width: 100%;
-            max-width: 980px;
-            min-height: 590px;
+            max-width: 920px;
+            min-height: 0;
             display: grid;
             grid-template-columns: 1.02fr 1fr;
-            background: rgba(29,17,19,.96);
-            border: 1px solid rgba(232,216,196,.16);
+            background: var(--panel);
+            border: 1px solid var(--border);
             border-radius: 26px;
             overflow: hidden;
-            box-shadow: 0 30px 90px rgba(0,0,0,.48);
+            box-shadow: 0 15px 45px rgba(86, 28, 36, .13);
         }
 
+        /* PANEL IZQUIERDO */
         .brand-panel {
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: 38px;
+            min-height: 0;
+            padding: 32px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             color: var(--cream);
-            background:
-                radial-gradient(ellipse at 48% 58%, rgba(199,183,163,.2), transparent 38%),
-                linear-gradient(145deg, #6D2932 0%, #561C24 58%, #321419 100%);
-        }
-
-        .brand-panel::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: 285px;
-            height: 285px;
-            border-radius: 50%;
-            left: 50%;
-            top: 48%;
-            transform: translate(-50%, -50%);
-            background:
-                radial-gradient(circle at 32% 28%, #fff0dc 0%, #C7B7A3 9%, #a77b70 24%, #6D2932 48%, #321419 72%);
-            box-shadow: 0 0 38px rgba(232,216,196,.3), 0 0 100px rgba(199,183,163,.2);
-            opacity: .82;
-        }
-
-        .brand-panel::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: 430px;
-            height: 90px;
-            left: 12%;
-            top: 52%;
-            transform: rotate(-28deg);
-            background: linear-gradient(90deg, transparent, rgba(232,216,196,.2), rgba(232,216,196,.55), transparent);
-            filter: blur(16px);
+            background-image:
+                linear-gradient(
+                    145deg,
+                    rgba(109, 41, 50, .78),
+                    rgba(86, 28, 36, .76) 58%,
+                    rgba(50, 20, 25, .86)
+                ),
+                url("{{ asset('images/biblioteca.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .brand-content,
@@ -104,10 +82,10 @@
         .brand-badge {
             display: inline-flex;
             padding: 7px 12px;
-            border: 1px solid rgba(232,216,196,.3);
+            border: 1px solid rgba(232,216,196,.4);
             border-radius: 999px;
             color: var(--cream);
-            background: rgba(20,10,12,.18);
+            background: rgba(20,10,12,.25);
             font-size: .76rem;
             font-weight: 650;
             letter-spacing: .04em;
@@ -115,28 +93,30 @@
 
         .brand-panel h2 {
             max-width: 360px;
-            margin: 24px 0 12px;
-            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            margin: 20px 0 10px;
+            font-size: clamp(1.7rem, 3vw, 2.15rem);
             line-height: 1.13;
             letter-spacing: -.04em;
+            color: #fffaf5;
         }
 
         .brand-panel p {
             max-width: 350px;
             margin: 0;
-            color: rgba(232,216,196,.82);
-            font-size: .94rem;
-            line-height: 1.65;
+            color: rgba(232,216,196,.9);
+            font-size: .9rem;
+            line-height: 1.55;
         }
 
         .brand-perks {
             list-style: none;
             padding: 0;
-            margin: 0;
+            margin: 25px 0 0;
             display: grid;
-            gap: 10px;
-            color: rgba(232,216,196,.9);
-            font-size: .84rem;
+            gap: 9px;
+            color: rgba(255,250,243,.95);
+            font-size: .82rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,.55);
         }
 
         .brand-perks li::before {
@@ -145,50 +125,51 @@
             margin-right: 9px;
         }
 
+        /* PANEL DEL FORMULARIO */
         .form-panel {
-            padding: 48px clamp(28px, 5vw, 58px);
+            padding: 30px clamp(26px, 4vw, 44px);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            background: linear-gradient(145deg, rgba(29,17,19,.98), rgba(18,13,14,.98));
+            background: var(--panel);
         }
 
         .form-header {
-            margin-bottom: 28px;
+            margin-bottom: 19px;
         }
 
         .form-header .eyebrow {
             display: block;
-            margin-bottom: 12px;
-            color: var(--taupe);
-            font-size: .75rem;
+            margin-bottom: 9px;
+            color: var(--wine-light);
+            font-size: .72rem;
             font-weight: 700;
             letter-spacing: .12em;
             text-transform: uppercase;
         }
 
         .form-header h1 {
-            margin: 0 0 9px;
-            color: var(--cream);
-            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            margin: 0 0 8px;
+            color: var(--wine);
+            font-size: clamp(1.7rem, 3vw, 2rem);
             letter-spacing: -.04em;
         }
 
         .form-header p {
             margin: 0;
             color: var(--muted);
-            font-size: .9rem;
-            line-height: 1.6;
+            font-size: .86rem;
+            line-height: 1.5;
         }
 
         .alert-error {
-            margin-bottom: 18px;
-            padding: 12px 14px;
+            margin-bottom: 13px;
+            padding: 10px 12px;
             border: 1px solid var(--danger-border);
             border-radius: 12px;
             color: var(--danger-text);
             background: var(--danger-bg);
-            font-size: .85rem;
+            font-size: .82rem;
         }
 
         .alert-error ul {
@@ -197,25 +178,25 @@
         }
 
         .alert-status {
-            margin-bottom: 18px;
-            padding: 12px 14px;
-            border: 1px solid rgba(199,183,163,.35);
+            margin-bottom: 13px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
             border-radius: 12px;
-            color: var(--cream);
-            background: rgba(199,183,163,.10);
-            font-size: .85rem;
+            color: var(--wine);
+            background: #F5EBDD;
+            font-size: .82rem;
             line-height: 1.5;
         }
 
         .field {
-            margin-bottom: 19px;
+            margin-bottom: 13px;
         }
 
         .field label {
             display: block;
-            margin-bottom: 7px;
-            color: var(--cream);
-            font-size: .84rem;
+            margin-bottom: 6px;
+            color: var(--wine);
+            font-size: .82rem;
             font-weight: 600;
         }
 
@@ -226,14 +207,14 @@
         .input-wrap input,
         .input-wrap select {
             width: 100%;
-            min-height: 47px;
-            padding: 11px 14px;
+            min-height: 43px;
+            padding: 9px 13px;
             border: 1px solid var(--border);
             border-radius: 11px;
             outline: none;
-            color: var(--cream);
-            background: rgba(232,216,196,.07);
-            font-size: .9rem;
+            color: var(--wine);
+            background: #fffdf9;
+            font-size: .87rem;
             transition: border-color .18s, background .18s, box-shadow .18s;
         }
 
@@ -243,41 +224,41 @@
         }
 
         .input-wrap input::placeholder {
-            color: rgba(199,183,163,.58);
+            color: #a58b8c;
         }
 
         .input-wrap input:focus,
         .input-wrap select:focus {
-            border-color: var(--taupe);
-            background: rgba(232,216,196,.11);
-            box-shadow: 0 0 0 3px rgba(199,183,163,.13);
+            border-color: var(--wine-light);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(109,41,50,.10);
         }
 
         .hint {
             display: block;
-            margin-top: 7px;
+            margin-top: 5px;
             color: var(--muted);
-            font-size: .77rem;
-            line-height: 1.5;
+            font-size: .74rem;
+            line-height: 1.4;
         }
 
         .btn-submit {
             width: 100%;
-            min-height: 47px;
-            margin-top: 7px;
-            padding: 12px 16px;
+            min-height: 43px;
+            margin-top: 3px;
+            padding: 10px 16px;
             border: 0;
             border-radius: 11px;
-            color: var(--wine);
-            background: var(--cream);
-            font-size: .92rem;
+            color: #FFFAF3;
+            background: var(--wine-light);
+            font-size: .88rem;
             font-weight: 750;
             cursor: pointer;
             transition: background .18s, transform .1s;
         }
 
         .btn-submit:hover {
-            background: var(--taupe);
+            background: var(--wine);
         }
 
         .btn-submit:active {
@@ -285,24 +266,24 @@
         }
 
         .login-box {
-            margin-top: 25px;
-            padding-top: 20px;
+            margin-top: 16px;
+            padding-top: 13px;
             border-top: 1px solid var(--border);
             color: var(--muted);
             text-align: center;
-            font-size: .84rem;
+            font-size: .82rem;
         }
 
         .login-link {
             display: inline-block;
-            margin-top: 8px;
-            color: var(--cream);
+            margin-top: 6px;
+            color: var(--wine);
             font-weight: 700;
             text-decoration: none;
         }
 
         .login-link:hover {
-            color: var(--taupe);
+            color: var(--wine-light);
             text-decoration: underline;
         }
 
@@ -318,39 +299,31 @@
             }
 
             .brand-panel {
-                min-height: 280px;
-                padding: 27px 25px;
-            }
-
-            .brand-panel::before {
-                width: 190px;
-                height: 190px;
-                left: 75%;
-                top: 56%;
-                opacity: .55;
+                min-height: 260px;
+                padding: 25px;
             }
 
             .brand-panel h2 {
                 max-width: 300px;
-                font-size: 1.75rem;
+                font-size: 1.7rem;
             }
 
             .brand-perks {
-                margin-top: 30px;
+                margin-top: 20px;
             }
 
             .form-panel {
-                padding: 34px 25px;
+                padding: 28px 25px;
             }
         }
 
         @media (max-width: 390px) {
             .brand-panel {
-                min-height: 300px;
+                min-height: 280px;
             }
 
             .form-panel {
-                padding: 30px 20px;
+                padding: 25px 20px;
             }
         }
     </style>

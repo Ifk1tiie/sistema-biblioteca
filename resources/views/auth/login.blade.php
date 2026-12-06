@@ -9,19 +9,21 @@
     <style>
         :root {
             --wine: #561C24;
+            --wine-light: #6D2932;
             --taupe: #C7B7A3;
             --cream: #E8D8C4;
-            --text: #f8eee4;
-            --muted: #c7b7a3;
-            --border: rgba(232, 216, 196, .18);
-            --danger-bg: rgba(153, 27, 27, .2);
-            --danger-border: rgba(248, 113, 113, .45);
-            --danger-text: #ffd7d7;
+            --panel: #FFFAF3;
+            --text: #561C24;
+            --muted: #80616a;
+            --border: #ddcbbb;
+            --danger-bg: #f8e4e4;
+            --danger-border: #e8b9bd;
+            --danger-text: #8f1725;
         }
 
         * {
             box-sizing: border-box;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
@@ -31,10 +33,7 @@
             place-items: center;
             padding: 32px 20px;
             color: var(--text);
-            background:
-                radial-gradient(ellipse at 18% 15%, rgba(109,41,50,.55), transparent 42%),
-                radial-gradient(ellipse at 85% 90%, rgba(86,28,36,.42), transparent 38%),
-                #120d0e;
+            background: #E8D8C4;
         }
 
         .auth-shell {
@@ -43,30 +42,30 @@
             min-height: 590px;
             display: grid;
             grid-template-columns: 1.02fr 1fr;
-            background: #1d1113;
-            border: 1px solid rgba(232,216,196,.16);
+            background: var(--panel);
+            border: 1px solid var(--border);
             border-radius: 26px;
             overflow: hidden;
-            box-shadow: 0 30px 90px rgba(0,0,0,.48);
+            box-shadow: 0 15px 45px rgba(86, 28, 36, .13);
         }
 
-        /* PANEL IZQUIERDO CON IMAGEN DE FONDO */
+        /* PANEL IZQUIERDO CON FOTOGRAFÍA */
         .brand-panel {
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            min-height: 610px;
-            padding: 48px 42px 38px;
+            min-height: 590px;
+            padding: 38px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: space-between;
+            color: var(--cream);
             background-image:
                 linear-gradient(
-                    160deg,
-                    rgba(86, 28, 36, .82) 0%,
-                    rgba(72, 24, 34, .65) 38%,
-                    rgba(35, 14, 20, .70) 72%,
-                    rgba(18, 13, 14, .88) 100%
+                    145deg,
+                    rgba(109, 41, 50, .78),
+                    rgba(86, 28, 36, .76) 58%,
+                    rgba(50, 20, 25, .86)
                 ),
                 url("{{ asset('images/biblioteca.png') }}");
             background-size: cover;
@@ -74,9 +73,10 @@
             background-repeat: no-repeat;
         }
 
-        .brand-content {
+        .brand-content,
+        .brand-perks {
             position: relative;
-            z-index: 2;
+            z-index: 1;
         }
 
         .brand-badge {
@@ -89,43 +89,40 @@
             font-size: .76rem;
             font-weight: 650;
             letter-spacing: .04em;
-            backdrop-filter: blur(5px);
         }
 
         .brand-panel h2 {
-            max-width: 440px;
-            margin: 30px 0 14px;
-            font-size: clamp(2rem, 3.2vw, 2.65rem);
-            letter-spacing: -.045em;
-            line-height: 1.08;
+            max-width: 360px;
+            margin: 24px 0 12px;
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            line-height: 1.13;
+            letter-spacing: -.04em;
             color: #fffaf5;
         }
 
         .brand-panel p {
-            max-width: 390px;
+            max-width: 350px;
             margin: 0;
-            color: #f0dfd9;
-            font-size: .96rem;
+            color: rgba(232,216,196,.9);
+            font-size: .94rem;
             line-height: 1.65;
         }
 
         .brand-perks {
             list-style: none;
             padding: 0;
-            margin: 28px 0 0;
-            position: relative;
-            z-index: 2;
+            margin: 0;
             display: grid;
-            gap: 12px;
-            color: #f5e8dc;
+            gap: 10px;
+            color: rgba(255,250,243,.95);
             font-size: .84rem;
-            text-shadow: 0 2px 8px rgba(0,0,0,.75);
+            text-shadow: 0 2px 8px rgba(0,0,0,.55);
         }
 
         .brand-perks li::before {
             content: "✦";
-            color: var(--cream);
-            margin-right: 10px;
+            color: var(--taupe);
+            margin-right: 9px;
         }
 
         /* PANEL DEL FORMULARIO */
@@ -134,7 +131,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            background: linear-gradient(145deg, #1d1113, #120d0e);
+            background: #FFFAF3;
         }
 
         .form-header {
@@ -144,7 +141,7 @@
         .form-header .eyebrow {
             display: block;
             margin-bottom: 12px;
-            color: var(--taupe);
+            color: var(--wine-light);
             font-size: .75rem;
             font-weight: 700;
             letter-spacing: .12em;
@@ -153,7 +150,7 @@
 
         .form-header h1 {
             margin: 0 0 9px;
-            color: var(--cream);
+            color: var(--wine);
             font-size: clamp(1.8rem, 3vw, 2.2rem);
             letter-spacing: -.04em;
         }
@@ -162,7 +159,7 @@
             margin: 0;
             color: var(--muted);
             font-size: .9rem;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .alert-error {
@@ -187,8 +184,8 @@
         .field label {
             display: block;
             margin-bottom: 7px;
-            color: var(--cream);
-            font-size: .82rem;
+            color: var(--wine);
+            font-size: .84rem;
             font-weight: 600;
         }
 
@@ -198,25 +195,25 @@
 
         .input-wrap input {
             width: 100%;
-            min-height: 46px;
+            min-height: 47px;
             padding: 11px 14px;
             border: 1px solid var(--border);
             border-radius: 11px;
             outline: none;
-            color: var(--cream);
-            background: rgba(232,216,196,.07);
+            color: var(--wine);
+            background: #fffdf9;
             font-size: .9rem;
             transition: border-color .18s, background .18s, box-shadow .18s;
         }
 
         .input-wrap input::placeholder {
-            color: rgba(199,183,163,.58);
+            color: #a58b8c;
         }
 
         .input-wrap input:focus {
-            border-color: var(--taupe);
-            background: rgba(232,216,196,.11);
-            box-shadow: 0 0 0 3px rgba(199,183,163,.13);
+            border-color: var(--wine-light);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(109,41,50,.10);
         }
 
         .toggle-pass {
@@ -226,7 +223,7 @@
             transform: translateY(-50%);
             padding: 5px 7px;
             border: 0;
-            color: var(--taupe);
+            color: var(--wine-light);
             background: transparent;
             font-size: .78rem;
             font-weight: 650;
@@ -234,7 +231,7 @@
         }
 
         .toggle-pass:hover {
-            color: var(--cream);
+            color: var(--wine);
         }
 
         .form-options {
@@ -254,7 +251,7 @@
         }
 
         .remember-label input {
-            accent-color: var(--taupe);
+            accent-color: var(--wine-light);
         }
 
         .btn-submit {
@@ -264,8 +261,8 @@
             padding: 12px 16px;
             border: 0;
             border-radius: 11px;
-            color: var(--wine);
-            background: var(--cream);
+            color: #FFFAF3;
+            background: var(--wine-light);
             font-size: .92rem;
             font-weight: 750;
             cursor: pointer;
@@ -273,7 +270,7 @@
         }
 
         .btn-submit:hover {
-            background: var(--taupe);
+            background: var(--wine);
         }
 
         .btn-submit:active {
@@ -292,13 +289,13 @@
         .register-link {
             display: inline-block;
             margin-top: 8px;
-            color: var(--cream);
+            color: var(--wine);
             font-weight: 700;
             text-decoration: none;
         }
 
         .register-link:hover {
-            color: var(--taupe);
+            color: var(--wine-light);
             text-decoration: underline;
         }
 
@@ -314,18 +311,17 @@
             }
 
             .brand-panel {
-                min-height: 520px;
-                padding: 38px 28px 30px;
-                background-position: center;
+                min-height: 280px;
+                padding: 27px 25px;
             }
 
             .brand-panel h2 {
-                max-width: 340px;
-                font-size: 1.85rem;
+                max-width: 300px;
+                font-size: 1.75rem;
             }
 
             .brand-perks {
-                margin-top: 25px;
+                margin-top: 30px;
             }
 
             .form-panel {
@@ -335,8 +331,7 @@
 
         @media (max-width: 390px) {
             .brand-panel {
-                min-height: 480px;
-                padding: 30px 22px 26px;
+                min-height: 300px;
             }
 
             .form-panel {

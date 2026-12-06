@@ -14,7 +14,9 @@ class Student extends Model
         'document_number',
         'document_verified_at',
         'first_name',
+        'middle_name',
         'last_name',
+        'second_last_name',
         'birth_date',
         'career',
         'faculty_id',
@@ -81,7 +83,12 @@ class Student extends Model
 
     public function getFullNameAttribute(): string
     {
-        return trim($this->first_name.' '.$this->last_name);
+        return trim(implode(' ', array_filter([
+            $this->first_name,
+            $this->middle_name,
+            $this->last_name,
+            $this->second_last_name,
+        ])));
     }
 
     public function getDocumentTypeLabelAttribute(): string

@@ -33,13 +33,23 @@
     </div>
 
     <label style="display:block;font-weight:600">
-        Nombres
+        Primer nombre
         <input type="text" required name="first_name" value="{{ old('first_name', $student->first_name) }}" maxlength="100" style="display:block;width:100%;padding:10px">
     </label>
 
     <label style="display:block;font-weight:600">
-        Apellidos
+        Segundo nombre
+        <input type="text" name="middle_name" value="{{ old('middle_name', $student->middle_name) }}" maxlength="100" style="display:block;width:100%;padding:10px">
+    </label>
+
+    <label style="display:block;font-weight:600">
+        Primer apellido
         <input type="text" required name="last_name" value="{{ old('last_name', $student->last_name) }}" maxlength="100" style="display:block;width:100%;padding:10px">
+    </label>
+
+    <label style="display:block;font-weight:600">
+        Segundo apellido
+        <input type="text" name="second_last_name" value="{{ old('second_last_name', $student->second_last_name) }}" maxlength="100" style="display:block;width:100%;padding:10px">
     </label>
 
     <label style="display:block;font-weight:600">

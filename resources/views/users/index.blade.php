@@ -1,176 +1,289 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios</title>
+@extends('layouts.catalog')
 
-    <style>
-        * {
-            box-sizing: border-box;
+@section('title', 'Administración de usuarios')
+
+@section('content')
+
+<style>
+    .users-page {
+        width: 100%;
+        color: #561C24;
+    }
+
+    .users-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 24px;
+    }
+
+    .users-toolbar h1 {
+        margin: 0 0 6px;
+        color: #561C24;
+        font-size: 2rem;
+    }
+
+    .users-toolbar p {
+        margin: 0;
+        color: #80616a;
+    }
+
+    .users-create {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: #6D2932;
+        color: #FFFAF3;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .users-create:hover {
+        background: #561C24;
+        color: #FFFAF3;
+    }
+
+    .users-success,
+    .users-error {
+        padding: 13px 17px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+
+    .users-success {
+        background: #efe4d6;
+        color: #561C24;
+        border: 1px solid #ddcbbb;
+    }
+
+    .users-error {
+        background: #f8e4e4;
+        color: #8f1725;
+        border: 1px solid #e8b9bd;
+    }
+
+    .users-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 12px;
+        background: #FFFAF3;
+        border: 1px solid #ddcbbb;
+        box-shadow: 0 5px 18px rgba(86, 28, 36, .07);
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .9rem;
+        color: #561C24;
+        background: #FFFAF3;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 14px 16px;
+        text-align: left;
+        border-bottom: 1px solid #ddcbbb;
+    }
+
+    .users-table th {
+        background: #6D2932 !important;
+        color: #FFFAF3 !important;
+        font-size: .78rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        white-space: nowrap;
+    }
+
+    .users-table tbody td {
+        background: #FFFAF3 !important;
+        color: #561C24 !important;
+    }
+
+    .users-table tbody tr:hover td {
+        background: #f4eadc !important;
+    }
+
+    .users-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .user-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .user-actions form {
+        margin: 0;
+    }
+
+    .user-edit,
+    .user-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 14px;
+        border: none;
+        border-radius: 9px;
+        font-size: .88rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .user-edit {
+        background: #C7B7A3;
+        color: #561C24;
+    }
+
+    .user-edit:hover {
+        background: #b9a58e;
+        color: #561C24;
+    }
+
+    .user-delete {
+        background: #963746;
+        color: #fff;
+    }
+
+    .user-delete:hover {
+        background: #741f2d;
+    }
+
+    .users-empty {
+        text-align: center !important;
+        padding: 30px !important;
+        color: #80616a !important;
+    }
+
+    .users-pagination {
+        margin-top: 22px;
+    }
+
+    .users-pagination nav {
+        display: flex;
+        justify-content: center;
+    }
+
+    .users-pagination nav svg {
+        width: 18px !important;
+        height: 18px !important;
+        max-width: 18px !important;
+        max-height: 18px !important;
+    }
+
+    @media (max-width: 760px) {
+        .users-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #E8D8C4;
-            padding: 30px;
+        .users-toolbar h1 {
+            font-size: 1.6rem;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            background: #fffaf3;
-            padding: 30px;
-            border-radius: 10px;
+        .users-table {
+            min-width: 750px;
         }
+    }
+</style>
 
-        h1 {
-            color: #6D2932;
-        }
+<div class="users-page">
 
-        a, button {
-            display: inline-block;
-            padding: 9px 13px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-        }
+    <div class="users-toolbar">
+        <div>
+            <h1>Administración de usuarios</h1>
+            <p>Consulta y administra las cuentas y sus roles asignados.</p>
+        </div>
 
-        .btn {
-            background: #6D2932;
-            color: #fffaf3;
-            margin-bottom: 20px;
-        }
-
-        .edit {
-            background: #C7B7A3;
-            color: #fffaf3;
-        }
-
-        .delete {
-            background: #8f3540;
-            color: #fffaf3;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddcbbb;
-            text-align: left;
-        }
-
-        th {
-            background: #6D2932;
-            color: #fffaf3;
-        }
-
-        .success {
-            color: green;
-            margin-bottom: 15px;
-        }
-
-        .error {
-            color: red;
-            margin-bottom: 15px;
-        }
-
-        .actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .actions form {
-            margin: 0;
-        }
-            body { color: #561C24; } .container { border: 1px solid #ddcbbb; border-radius: 16px; box-shadow: 0 12px 32px rgba(86,28,36,.08); } th { color: #fffaf3; } td { border-color: #ddcbbb; } a, button { border-radius: 9px; } @media (max-width:700px) { body { padding:14px; } .container { padding:16px; overflow-x:auto; } }
-    </style>
-</head>
-<body>
-
-<div class="container">
-
-    <h1>Administración de usuarios</h1>
+        <a href="{{ route('users.create') }}" class="users-create">
+            Registrar usuario
+        </a>
+    </div>
 
     @if (session('success'))
-        <p class="success">{{ session('success') }}</p>
+        <div class="users-success" role="status">
+            {{ session('success') }}
+        </div>
     @endif
 
     @if (session('error'))
-        <p class="error">{{ session('error') }}</p>
+        <div class="users-error" role="alert">
+            {{ session('error') }}
+        </div>
     @endif
 
-    <a href="{{ route('users.create') }}" class="btn">
-        Registrar usuario
-    </a>
-
-    <a href="{{ route('dashboard') }}" class="btn">
-        Volver al panel
-    </a>
-
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Correo electrónico</th>
-                <th>Roles</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @forelse ($users as $user)
+    <div class="users-table-wrap">
+        <table class="users-table">
+            <thead>
                 <tr>
-                    <td>{{ $user->id }}</td>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-
-                    <td>
-                        @forelse ($user->roles as $role)
-                            {{ $role->name }}@if (!$loop->last), @endif
-                        @empty
-                            Sin rol asignado
-                        @endforelse
-                    </td>
-
-                    <td>
-                        <div class="actions">
-                            <a href="{{ route('users.edit', $user) }}"
-                               class="edit">
-                                Editar
-                            </a>
-
-                            <form action="{{ route('users.destroy', $user) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('¿Estás seguro de eliminar este usuario?')">
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit" class="delete">
-                                    Eliminar
-                                </button>
-                            </form>
-                        </div>
-                    </td>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo electrónico</th>
+                    <th>Roles</th>
+                    <th>Acciones</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="5">No hay usuarios registrados.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
 
-    {{ $users->links() }}
+            <tbody>
+                @forelse ($users as $user)
+                    <tr>
+                        <td>{{ $user->id }}</td>
+                        <td>{{ $user->name }}</td>
+                        <td>{{ $user->email }}</td>
+
+                        <td>
+                            @forelse ($user->roles as $role)
+                                {{ $role->name }}@if (!$loop->last), @endif
+                            @empty
+                                Sin rol asignado
+                            @endforelse
+                        </td>
+
+                        <td>
+                            <div class="user-actions">
+                                <a href="{{ route('users.edit', $user) }}"
+                                   class="user-edit">
+                                    Editar
+                                </a>
+
+                                <form action="{{ route('users.destroy', $user) }}"
+                                      method="POST">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="user-delete"
+                                        data-confirm-title="¿Eliminar usuario?"
+                                        data-confirm-message="¿Estás seguro de que deseas eliminar al usuario {{ $user->name }}?">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="users-empty">
+                            No hay usuarios registrados.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div class="users-pagination">
+        {{ $users->links() }}
+    </div>
 
 </div>
 
-</body>
-</html>
+@endsection
