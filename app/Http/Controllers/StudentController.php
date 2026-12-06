@@ -107,6 +107,7 @@ class StudentController extends Controller
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
+            'document_verified' => ['nullable', 'boolean'],
             'faculty_id' => ['required', 'integer', 'exists:faculties,id'],
             'career_id' => [
                 'required',
@@ -141,6 +142,8 @@ class StudentController extends Controller
 
         $data['career'] = $career->name;
         $data['cip'] = $data['document_number'];
+        $data['document_verified_at'] = $request->boolean('document_verified') ? now() : null;
+        unset($data['document_verified']);
 
         return $data;
     }
