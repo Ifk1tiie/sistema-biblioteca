@@ -1,0 +1,7 @@
+@extends('layouts.catalog') @section('title','Nueva reserva') @section('content')<h1>Registrar reserva</h1>
+@foreach($errors->all() as $error)<p style="color:#b91c1c">{{ $error }}</p>@endforeach
+<form method="POST" action="{{ route('reservations.store') }}" style="display:grid;gap:14px;max-width:650px;background:white;padding:20px;border-radius:12px">@csrf
+<label>Estudiante<select required name="student_id" style="display:block;width:100%;padding:10px"><option value="">Selecciona</option>@foreach($students as $student)<option value="{{ $student->id }}">{{ $student->cip }} — {{ $student->full_name }}</option>@endforeach</select></label>
+<label>Libro<select required name="book_id" style="display:block;width:100%;padding:10px"><option value="">Selecciona</option>@foreach($books as $book)<option value="{{ $book->id }}">{{ $book->title }} ({{ $book->available_copies }} disponibles)</option>@endforeach</select></label>
+<label>Días de reserva<input required type="number" min="1" max="30" name="days_reserved" value="{{ old('days_reserved',7) }}" style="display:block;padding:10px"></label>
+<label>Observaciones<textarea name="notes" style="display:block;width:100%;padding:10px">{{ old('notes') }}</textarea></label><button class="btn">Registrar reserva</button></form>@endsection
