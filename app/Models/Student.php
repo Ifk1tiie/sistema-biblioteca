@@ -46,7 +46,7 @@ class Student extends Model
     {
         return match ($type) {
             'panamanian_id' => 'regex:/^(?:[0-9]{1,2}-[0-9]{1,4}-[0-9]{1,6}|(?:PE|N|PI|AV|NT|OP)-[A-Z0-9-]{4,25})$/',
-            'cedula_e' => 'regex:/^E-[A-Z0-9]+(?:-[A-Z0-9]+){1,3}$/',
+            'cedula_e' => 'regex:/^E-[A-Z0-9-]{4,25}$/',
             'passport' => 'regex:/^[A-Z0-9][A-Z0-9-]{4,29}$/',
             'residence_card' => 'regex:/^[A-Z0-9][A-Z0-9-]{4,29}$/',
             default => 'regex:/^.{1,40}$/',
