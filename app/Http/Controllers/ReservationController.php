@@ -1,13 +1,13 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Book;
-use App\\Models\\Reservation;
-use App\\Models\\Student;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Validation\\Rule;
+use App\Models\Book;
+use App\Models\Reservation;
+use App\Models\Student;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ReservationController extends Controller
 {
@@ -40,7 +40,7 @@ class ReservationController extends Controller
         DB::transaction(function () use ($data) {
             $book = Book::whereKey($data['book_id'])->lockForUpdate()->firstOrFail();
             if ($book->available_copies < 1) {
-                throw new \\RuntimeException('El libro ya no tiene ejemplares disponibles.');
+                throw new \RuntimeException('El libro ya no tiene ejemplares disponibles.');
             }
             $start = today();
             Reservation::create([
@@ -71,7 +71,7 @@ class ReservationController extends Controller
             }
             if (in_array($previous, ['devuelta', 'cancelada', 'rechazada'], true) && in_array($next, ['aprobada', 'activa'], true)) {
                 $book = Book::whereKey($reservation->book_id)->lockForUpdate()->firstOrFail();
-                if ($book->available_copies < 1) throw new \\RuntimeException('No hay ejemplares disponibles para reactivar esta reserva.');
+                if ($book->available_copies < 1) throw new \RuntimeException('No hay ejemplares disponibles para reactivar esta reserva.');
                 $book->decrement('available_copies');
             }
             $reservation->update(['status' => $next]);
