@@ -68,7 +68,7 @@ class AccountActivationController extends Controller
                 ->first();
         } else {
             $identifier = strtoupper(trim($data['identifier']));
-            $person = Teacher::where('employee_code', $identifier)->first();
+            $person = Teacher::whereRaw('UPPER(employee_code) = ?', [$identifier])->first();
         }
 
         // La respuesta es siempre igual para no revelar si el registro existe.
