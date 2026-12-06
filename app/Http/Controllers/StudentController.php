@@ -126,6 +126,13 @@ class StudentController extends Controller
                 Rule::exists('users', 'id'),
                 Rule::unique('students', 'user_id')->ignore($student?->id),
             ],
+        ], [
+            'document_number.required' => 'El número de documento es obligatorio.',
+            'document_number.regex' => 'El formato del documento no coincide con el tipo seleccionado.',
+            'document_number.unique' => 'Ya existe un estudiante registrado con ese número de documento.',
+            'faculty_id.required' => 'Selecciona una facultad.',
+            'career_id.required' => 'Selecciona una carrera.',
+            'career_id.exists' => 'La carrera seleccionada no pertenece a la facultad indicada.',
         ]);
 
         $career = Career::whereKey($data['career_id'])
