@@ -1,58 +1,40 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\\Seeders;
 
-use App\Models\Permission;
-use App\Models\Role;
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use App\\Models\\Permission;
+use App\\Models\\Role;
+use App\\Models\\User;
+use Illuminate\\Database\\Console\\Seeds\\WithoutModelEvents;
+use Illuminate\\Database\\Seeder;
+use Illuminate\\Support\\Facades\\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // 1) Permisos base del sistema
-        $basePermissions = collect([
+        $definitions = [
             'gestionar_usuarios' => 'Administrar usuarios del sistema',
-            'gestionar_roles'    => 'Administrar roles del sistema',
+            'gestionar_roles' => 'Administrar roles del sistema',
             'gestionar_permisos' => 'Administrar permisos del sistema',
-        ])->map(fn ($description, $name) => Permission::firstOrCreate(
-            ['name' => $name],
-            ['description' => $description]
-        ));
+            'gestionar_estudiantes' => 'Administrar estudiantes',
+            'gestionar_docentes' => 'Administrar docentes',
+            'gestionar_reservas' => 'Administrar reservas y devoluciones',
+            'gestionar_solicitudes' => 'Revisar solicitudes de libros',
+            'ver_reportes' => 'Consultar y exportar reportes y estadísticas',
+        ];
+        $permissions = collect($definitions)->map(fn ($description, $name) => Permission::firstOrCreate(['name' => $name], ['description' => $description]));
+        $adminRole = Role::firstOrCreate(['name' => 'Administrador'], ['description' => 'Acceso total al panel de administración y gestión de la biblioteca']);
+        Role::firstOrCreate(['name' => 'Lector'], ['description' => 'Usuario registrado para consultar el catálogo']);
+        $adminRole->permissions()->syncWithoutDetaching($permissions->pluck('id'));
 
-        // 2) Rol Administrador y rol Lector (estándar sin privilegios de admin)
-        $adminRole = Role::firstOrCreate(
-            ['name' => 'Administrador'],
-            ['description' => 'Acceso total al panel de administración, stock y gestión']
-        );
-
-        Role::firstOrCreate(
-            ['name' => 'Lector'],
-            ['description' => 'Usuario registrado para consultar el catálogo']
-        );
-
-        $adminRole->permissions()->syncWithoutDetaching($basePermissions->pluck('id'));
-
-        // 3) Usuario administrador inicial (puedes cambiar correo/clave luego)
-        $adminUser = User::firstOrCreate(
-            ['email' => 'admin@biblioteca.local'],
-            [
-                'name' => 'Admin',
-                'password' => Hash::make('Password123!'),
-            ]
-        );
-
+        $adminUser = User::firstOrCreate(['email' => 'admin@biblioteca.local'], [
+            'name' => 'Admin', 'password' => Hash::make('Password123!'),
+        ]);
         $adminUser->roles()->syncWithoutDetaching([$adminRole->id]);
 
-        // 4) Cargar permisos, categorías y libros del catálogo
         $this->call(CatalogSeeder::class);
     }
 }
