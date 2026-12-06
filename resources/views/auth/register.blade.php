@@ -236,6 +236,7 @@
                     <select id="document_type" name="document_type">
                         <option value="panamanian_id" @selected(old('document_type', 'panamanian_id') === 'panamanian_id')>Cédula panameña</option>
                         <option value="cedula_e" @selected(old('document_type') === 'cedula_e')>Cédula E</option>
+                        <option value="foreign_id" @selected(old('document_type') === 'foreign_id')>Documento de identidad extranjero</option>
                         <option value="passport" @selected(old('document_type') === 'passport')>Pasaporte</option>
                         <option value="residence_card" @selected(old('document_type') === 'residence_card')>Carné de residencia</option>
                     </select>
@@ -287,6 +288,53 @@ document.addEventListener('DOMContentLoaded', function () {
             pattern: '^E-[A-Z0-9-]{4,25}$',
             placeholder: 'Ejemplo: E-8-123-456',
             hint: 'Escribe tu cédula E con la letra E y los bloques separados por guiones.'
+        },
+        foreign_id: {
+            pattern: '^[A-Z0-9][A-Z0-9-]{4,29} '^[A-Z0-9][A-Z0-9-]{4,29}$',
+            placeholder: 'Número de pasaporte',
+            hint: 'Escribe entre 5 y 30 letras o números; se permiten guiones.'
+        },
+        residence_card: {
+            pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
+            placeholder: 'Número de carné de residencia',
+            hint: 'Escribe entre 5 y 30 letras o números; se permiten guiones.'
+        }
+    };
+
+    function updateIdentityFields() {
+        const isStudent = personType.value === 'student';
+
+        documentTypeField.hidden = !isStudent;
+        documentType.disabled = !isStudent;
+        documentType.required = isStudent;
+
+        if (isStudent) {
+            identifierLabel.textContent = 'Número de documento';
+            const selected = documentPatterns[documentType.value] || documentPatterns.panamanian_id;
+            identifier.placeholder = selected.placeholder;
+            identifier.pattern = selected.pattern;
+            identifierHint.textContent = selected.hint;
+        } else {
+            identifierLabel.textContent = 'Código de empleado';
+            identifier.placeholder = 'Ejemplo: DOC-001';
+            identifier.pattern = '^[A-Za-z0-9-]{3,30}$';
+            identifierHint.textContent = 'Ingresa el código de empleado asignado por la administración.';
+        }
+    }
+
+    personType.addEventListener('change', updateIdentityFields);
+    documentType.addEventListener('change', updateIdentityFields);
+    identifier.addEventListener('input', function () {
+        identifier.value = identifier.value.toUpperCase().replace(/\s+/g, '');
+    });
+    updateIdentityFields();
+});
+</script>
+</body>
+</html>
+,
+            placeholder: 'Número del documento nacional',
+            hint: 'Escribe el número de tu documento nacional extranjero, entre 5 y 30 letras o números.'
         },
         passport: {
             pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
