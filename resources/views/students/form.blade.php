@@ -160,6 +160,42 @@ document.addEventListener('DOMContentLoaded', function () {
                 pattern: '^E-[A-Z0-9-]{4,25}$',
                 hint: 'Cédula E: escribe la letra E y los bloques del número separados por guiones.'
             },
+            foreign_id: {
+                placeholder: 'Número del documento nacional',
+                pattern: '^[A-Z0-9][A-Z0-9-]{4,29} 'Número de pasaporte',
+                pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
+                hint: 'Pasaporte: utiliza entre 5 y 30 letras o números; se permiten guiones.'
+            },
+            residence_card: {
+                placeholder: 'Número de carné de residencia',
+                pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
+                hint: 'Carné de residencia: utiliza entre 5 y 30 letras o números; se permiten guiones.'
+            }
+        };
+
+        const selected = hints[documentType.value] || hints.panamanian_id;
+        documentNumber.placeholder = selected.placeholder;
+        documentNumber.pattern = selected.pattern;
+        documentNumber.title = selected.hint;
+        documentHint.textContent = selected.hint;
+    }
+
+    facultySelect.addEventListener('change', function () {
+        filterCareers(true);
+    });
+
+    documentType.addEventListener('change', updateDocumentHint);
+    documentNumber.addEventListener('input', function () {
+        documentNumber.value = documentNumber.value.toUpperCase().replace(/\s+/g, '');
+    });
+
+    filterCareers(false);
+    updateDocumentHint();
+});
+</script>
+,
+                hint: 'Documento nacional expedido por tu país: utiliza entre 5 y 30 letras o números; se permiten guiones.'
+            },
             passport: {
                 placeholder: 'Número de pasaporte',
                 pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
