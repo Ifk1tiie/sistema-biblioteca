@@ -217,6 +217,91 @@
             align-items: center;
         }
     </style>
+
+        /* Tema visual Coffee: solo estilos */
+        :root {
+            --bg-page: #E8D8C4;
+            --surface: #fffaf3;
+            --surface-soft: #f4eadc;
+            --text-main: #561C24;
+            --text-muted: #76565a;
+            --border: #ddcbbb;
+            --primary: #6D2932;
+            --primary-hover: #561C24;
+            --danger: #8f3540;
+            --danger-hover: #6D2932;
+            --success: #6D2932;
+        }
+        body { background: #E8D8C4; color: #561C24; }
+        .topbar {
+            position: fixed; inset: 0 auto 0 0; width: 245px; height: 100vh;
+            background: #561C24; border: 0; z-index: 50; overflow-y: auto;
+        }
+        .topbar-inner {
+            height: 100%; max-width: none; margin: 0; padding: 26px 18px;
+            display: flex; flex-direction: column; align-items: stretch;
+            justify-content: flex-start; gap: 24px;
+        }
+        .brand { color: #E8D8C4; font-size: 1.08rem; padding: 4px 8px 22px; border-bottom: 1px solid rgba(232,216,196,.2); }
+        .brand-dot { background: #C7B7A3; box-shadow: 0 0 12px rgba(199,183,163,.55); }
+        .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
+        .nav-link { color: #E8D8C4; padding: 11px 13px; border-radius: 10px; }
+        .nav-link:hover, .nav-link.active { color: #561C24; background: #C7B7A3; }
+        .user-area { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(232,216,196,.2); align-items: stretch; flex-direction: column; }
+        .user-pill { color: #E8D8C4; background: rgba(232,216,196,.12); border-radius: 9px; }
+        .btn-logout { color: #E8D8C4; border-color: rgba(232,216,196,.3); background: rgba(232,216,196,.1); }
+        .btn-logout:hover { background: #6D2932; }
+        .page-container {
+            max-width: none; width: calc(100% - 245px); margin: 0 0 0 245px;
+            padding: 34px clamp(18px, 3vw, 44px) 48px;
+        }
+        .btn { background: #6D2932; color: #fffaf3; border-radius: 9px; }
+        .btn:hover { background: #561C24; }
+        .btn-gray { background: #C7B7A3; color: #561C24; }
+        .btn-gray:hover { background: #b9a58e; }
+        .edit { background: #C7B7A3; color: #561C24; }
+        .edit:hover { background: #b9a58e; }
+        .delete { background: #8f3540; }
+        .delete:hover { background: #6D2932; }
+        table { color: #561C24; }
+        th { background: #6D2932; color: #fffaf3; border-color: #6D2932; }
+        td { border-bottom-color: #ddcbbb; }
+        tr:hover td { background: #f7eee4; }
+        input, select, textarea { accent-color: #6D2932; }
+
+        /* Unifica tarjetas y elementos que ya tenían estilos inline */
+        [style*="background:#fff"], [style*="background: #fff"] {
+            background: #fffaf3 !important;
+            border-color: #ddcbbb !important;
+        }
+        [style*="color:#64748b"], [style*="color: #64748b"] { color: #76565a !important; }
+        [style*="color:#1d4ed8"], [style*="color: #1d4ed8"],
+        [style*="background:#059669"], [style*="background: #059669"] {
+            color: #fffaf3 !important;
+            background-color: #6D2932 !important;
+        }
+        input, select, textarea {
+            background-color: #fffaf3;
+            color: #561C24;
+            border-color: #C7B7A3 !important;
+            border-radius: 9px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid rgba(109,41,50,.2);
+            border-color: #6D2932 !important;
+        }
+        .page-container h1, .page-container h2, .page-container h3 { color: #561C24; }
+        .page-container p { color: #76565a; }
+        .page-container .table-wrap { border-radius: 12px; }
+
+        @media (max-width: 760px) {
+            .topbar { position: relative; width: 100%; height: auto; }
+            .topbar-inner { height: auto; padding: 16px; }
+            .nav-links { flex-direction: row; flex-wrap: wrap; }
+            .user-area { margin-top: 0; }
+            .page-container { width: 100%; margin: 0; padding: 22px 14px 36px; }
+        }
+
     @stack('styles')
 </head>
 <body>
