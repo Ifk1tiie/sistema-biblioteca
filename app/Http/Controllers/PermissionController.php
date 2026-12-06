@@ -10,7 +10,7 @@ class PermissionController extends Controller
 {
     public function index()
     {
-        $permissions = Permission::with('roles')->latest()->paginate(10);
+        $permissions = Permission::with('roles')->orderBy('id', 'asc')->paginate(10);
 
         return view('permissions.index', compact('permissions'));
     }
