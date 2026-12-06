@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class AccountActivationController extends Controller
@@ -24,17 +24,56 @@ class AccountActivationController extends Controller
 
     public function sendCode(Request $request)
     {
+        $personType = $request->input('person_type');
+        $documentType = $request->input('document_type');
+
+        if ($personType === 'student') {
+            $request->merge([
+                'identifier' => Student::normalizeDocumentNumber((string) $request->input('identifier', '')),
+            ]);
+        }
+
+        $identifierRules = ['required', 'string', 'max:40'];
+
+        if ($personType === 'student') {
+            $identifierRules[] = Student::documentNumberFormatRule(
+                is_string($documentType) ? $documentType : null
+            );
+        } else {
+            $identifierRules[] = 'regex:/^[A-Za-z0-9-]{3,30}$/';
+        }
+
         $data = $request->validate([
             'person_type' => ['required', 'in:student,teacher'],
-            'identifier' => ['required', 'string', 'max:40'],
+            'document_type' => [
+                'required_if:person_type,student',
+                'nullable',
+                Rule::in(array_keys(Student::documentTypes())),
+            ],
+            'identifier' => $identifierRules,
+        ], [
+            'document_type.required_if' => 'Selecciona el tipo de documento.',
+            'document_type.in' => 'El tipo de documento seleccionado no es válido.',
+            'identifier.regex' => 'El formato del documento o código de empleado no es válido.',
         ]);
 
-        $person = $data['person_type'] === 'student'
-            ? Student::where('cip', trim($data['identifier']))->first()
-            : Teacher::where('employee_code', trim($data['identifier']))->first();
+        if ($data['person_type'] === 'student') {
+            $identifier = Student::normalizeDocumentNumber($data['identifier']);
+
+            $person = Student::where('document_type', $data['document_type'])
+                ->where(function ($query) use ($identifier) {
+                    $query->where('document_number', $identifier)
+                        ->orWhere('cip', $identifier);
+                })
+                ->first();
+        } else {
+            $identifier = strtoupper(trim($data['identifier']));
+            $person = Teacher::whereRaw('UPPER(employee_code) = ?', [$identifier])->first();
+        }
 
         // La respuesta es siempre igual para no revelar si el registro existe.
-        if (!$person || $person->user_id || blank($person->email)) {
+        if (!$person || $person->user_id || blank($person->email) ||
+            ($data['person_type'] === 'student' && !$person->document_verified_at)) {
             return back()->with('status', 'Si los datos corresponden a un registro habilitado, enviaremos un código al correo institucional registrado.');
         }
 
@@ -67,6 +106,7 @@ class AccountActivationController extends Controller
         } catch (\Throwable $exception) {
             DB::table('account_activation_codes')->where('id', $challengeId)->update(['used_at' => now()]);
             report($exception);
+
             return back()->withErrors(['identifier' => 'No se pudo enviar el correo. Contacta al administrador.']);
         }
 
@@ -79,6 +119,7 @@ class AccountActivationController extends Controller
     public function showVerify(Request $request)
     {
         abort_unless($request->session()->has('activation_challenge_id'), 403);
+
         return view('auth.verify');
     }
 
@@ -92,11 +133,13 @@ class AccountActivationController extends Controller
 
         if (!$challenge || $challenge->used_at || now()->greaterThan($challenge->expires_at) || $challenge->attempts >= 5) {
             $request->session()->forget('activation_challenge_id');
+
             return redirect()->route('register')->withErrors(['identifier' => 'El código venció o ya no es válido. Solicita uno nuevo.']);
         }
 
         if (!Hash::check($request->code, $challenge->code_hash)) {
             DB::table('account_activation_codes')->where('id', $challenge->id)->increment('attempts');
+
             return back()->withErrors(['code' => 'El código ingresado no es correcto.']);
         }
 
@@ -114,6 +157,7 @@ class AccountActivationController extends Controller
     public function showPassword(Request $request)
     {
         $this->ensureVerified($request);
+
         return view('auth.set-password');
     }
 
@@ -157,9 +201,7 @@ class AccountActivationController extends Controller
                 ['name' => 'ver_libros'],
                 ['description' => 'Consultar y buscar libros del catálogo']
             );
-            if ($permission) {
-                $role->permissions()->syncWithoutDetaching([$permission->id]);
-            }
+            $role->permissions()->syncWithoutDetaching([$permission->id]);
             $user->roles()->sync([$role->id]);
 
             $person->user_id = $user->id;

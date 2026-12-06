@@ -23,7 +23,7 @@
 
         * {
             box-sizing: border-box;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         body {
@@ -95,6 +95,12 @@
             filter: blur(16px);
         }
 
+        .brand-content,
+        .brand-perks {
+            position: relative;
+            z-index: 1;
+        }
+
         .brand-badge {
             display: inline-flex;
             padding: 7px 12px;
@@ -104,6 +110,7 @@
             background: rgba(20,10,12,.18);
             font-size: .76rem;
             font-weight: 650;
+            letter-spacing: .04em;
         }
 
         .brand-panel h2 {
@@ -111,22 +118,23 @@
             margin: 24px 0 12px;
             font-size: clamp(1.8rem, 3vw, 2.35rem);
             line-height: 1.13;
+            letter-spacing: -.04em;
         }
 
         .brand-panel p {
             max-width: 350px;
+            margin: 0;
             color: rgba(232,216,196,.82);
             font-size: .94rem;
             line-height: 1.65;
         }
 
         .brand-perks {
-            position: relative;
-            z-index: 1;
             list-style: none;
             padding: 0;
+            margin: 0;
             display: grid;
-            gap: 12px;
+            gap: 10px;
             color: rgba(232,216,196,.9);
             font-size: .84rem;
         }
@@ -163,6 +171,7 @@
             margin: 0 0 9px;
             color: var(--cream);
             font-size: clamp(1.8rem, 3vw, 2.2rem);
+            letter-spacing: -.04em;
         }
 
         .form-header p {
@@ -182,6 +191,11 @@
             font-size: .85rem;
         }
 
+        .alert-error ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
         .alert-status {
             margin-bottom: 18px;
             padding: 12px 14px;
@@ -194,19 +208,23 @@
         }
 
         .field {
-            margin-bottom: 20px;
+            margin-bottom: 19px;
         }
 
         .field label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             color: var(--cream);
             font-size: .84rem;
             font-weight: 600;
         }
 
-        .field input,
-        .field select {
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input,
+        .input-wrap select {
             width: 100%;
             min-height: 47px;
             padding: 11px 14px;
@@ -216,19 +234,20 @@
             color: var(--cream);
             background: rgba(232,216,196,.07);
             font-size: .9rem;
+            transition: border-color .18s, background .18s, box-shadow .18s;
         }
 
-        .field select option {
+        .input-wrap select option {
             color: #1d1113;
-            background: #E8D8C4;
+            background: var(--cream);
         }
 
-        .field input::placeholder {
+        .input-wrap input::placeholder {
             color: rgba(199,183,163,.58);
         }
 
-        .field input:focus,
-        .field select:focus {
+        .input-wrap input:focus,
+        .input-wrap select:focus {
             border-color: var(--taupe);
             background: rgba(232,216,196,.11);
             box-shadow: 0 0 0 3px rgba(199,183,163,.13);
@@ -236,7 +255,7 @@
 
         .hint {
             display: block;
-            margin-top: 8px;
+            margin-top: 7px;
             color: var(--muted);
             font-size: .77rem;
             line-height: 1.5;
@@ -288,7 +307,9 @@
         }
 
         @media (max-width: 760px) {
-            body { padding: 14px; }
+            body {
+                padding: 14px;
+            }
 
             .auth-shell {
                 max-width: 520px;
@@ -314,14 +335,23 @@
                 font-size: 1.75rem;
             }
 
-            .brand-perks { margin-top: 30px; }
+            .brand-perks {
+                margin-top: 30px;
+            }
 
-            .form-panel { padding: 34px 25px; }
+            .form-panel {
+                padding: 34px 25px;
+            }
         }
 
         @media (max-width: 390px) {
-            .brand-panel { min-height: 300px; }
-            .form-panel { padding: 30px 20px; }
+            .brand-panel {
+                min-height: 300px;
+            }
+
+            .form-panel {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
@@ -330,7 +360,7 @@
 <div class="auth-shell">
 
     <aside class="brand-panel">
-        <div>
+        <div class="brand-content">
             <span class="brand-badge">Activación segura</span>
 
             <h2>Bienvenido a la Biblioteca Digital</h2>
@@ -355,8 +385,9 @@
             <span class="eyebrow">Biblioteca Digital</span>
             <h1>Activar cuenta</h1>
             <p>
-                Ingresa los datos de tu expediente. Enviaremos un código
-                al correo institucional registrado por la administración.
+                Ingresa los datos de tu expediente previamente registrado
+                y revisado por la administración. Enviaremos un código
+                al correo institucional guardado en tu ficha.
             </p>
         </div>
 
@@ -368,7 +399,11 @@
 
         @if ($errors->any())
             <div class="alert-error" role="alert">
-                {{ $errors->first() }}
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
@@ -378,34 +413,68 @@
             <div class="field">
                 <label for="person_type">Tipo de cuenta</label>
 
-                <select id="person_type" name="person_type" required>
-                    <option value="student" @selected(old('person_type') === 'student')>
-                        Estudiante
-                    </option>
+                <div class="input-wrap">
+                    <select id="person_type" name="person_type" required>
+                        <option value="student" @selected(old('person_type', 'student') === 'student')>
+                            Estudiante
+                        </option>
 
-                    <option value="teacher" @selected(old('person_type') === 'teacher')>
-                        Docente
-                    </option>
-                </select>
+                        <option value="teacher" @selected(old('person_type') === 'teacher')>
+                            Docente
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field" id="document_type_field">
+                <label for="document_type">Tipo de documento</label>
+
+                <div class="input-wrap">
+                    <select id="document_type" name="document_type">
+                        <option value="panamanian_id" @selected(old('document_type', 'panamanian_id') === 'panamanian_id')>
+                            Cédula panameña
+                        </option>
+
+                        <option value="cedula_e" @selected(old('document_type') === 'cedula_e')>
+                            Cédula E
+                        </option>
+
+                        <option value="foreign_id" @selected(old('document_type') === 'foreign_id')>
+                            Documento de identidad extranjero
+                        </option>
+
+                        <option value="passport" @selected(old('document_type') === 'passport')>
+                            Pasaporte
+                        </option>
+
+                        <option value="residence_card" @selected(old('document_type') === 'residence_card')>
+                            Carné de residencia
+                        </option>
+                    </select>
+                </div>
             </div>
 
             <div class="field">
-                <label for="identifier">CIP o código de empleado</label>
+                <label for="identifier" id="identifier_label">
+                    Número de documento
+                </label>
 
-                <input
-                    id="identifier"
-                    type="text"
-                    name="identifier"
-                    value="{{ old('identifier') }}"
-                    maxlength="40"
-                    placeholder="Ingresa tu identificación"
-                    required
-                    autocomplete="off"
-                >
+                <div class="input-wrap">
+                    <input
+                        id="identifier"
+                        type="text"
+                        name="identifier"
+                        value="{{ old('identifier') }}"
+                        maxlength="40"
+                        placeholder="Ejemplo: 8-999-1234"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
 
-                <span class="hint">
-                    Utiliza el CIP registrado en tu expediente o el código
-                    de empleado asignado por la administración.
+                <span class="hint" id="identifier_hint">
+                    Selecciona el tipo de documento y escribe el número
+                    como aparece en él.
                 </span>
             </div>
 
@@ -424,5 +493,86 @@
 
     </main>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const personType = document.getElementById('person_type');
+    const documentTypeField = document.getElementById('document_type_field');
+    const documentType = document.getElementById('document_type');
+    const identifier = document.getElementById('identifier');
+    const identifierLabel = document.getElementById('identifier_label');
+    const identifierHint = document.getElementById('identifier_hint');
+
+    const documentPatterns = {
+        panamanian_id: {
+            pattern: '^(?:[0-9]{1,2}-[0-9]{1,4}-[0-9]{1,6}|(?:PE|N|PI|AV|NT|OP)-[A-Z0-9-]{4,25})$',
+            placeholder: 'Ejemplo: 8-999-1234',
+            hint: 'Escribe tu cédula panameña con el formato y los guiones del documento.'
+        },
+
+        cedula_e: {
+            pattern: '^E-[A-Z0-9-]{4,25}$',
+            placeholder: 'Ejemplo: E-8-123-456',
+            hint: 'Escribe tu cédula E con la letra E y los bloques separados por guiones.'
+        },
+
+        foreign_id: {
+            pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
+            placeholder: 'Número del documento nacional',
+            hint: 'Escribe el número de tu documento nacional extranjero, entre 5 y 30 letras o números.'
+        },
+
+        passport: {
+            pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
+            placeholder: 'Número de pasaporte',
+            hint: 'Escribe entre 5 y 30 letras o números; se permiten guiones.'
+        },
+
+        residence_card: {
+            pattern: '^[A-Z0-9][A-Z0-9-]{4,29}$',
+            placeholder: 'Número de carné de residencia',
+            hint: 'Escribe entre 5 y 30 letras o números; se permiten guiones.'
+        }
+    };
+
+    function updateIdentityFields() {
+        const isStudent = personType.value === 'student';
+
+        documentTypeField.hidden = !isStudent;
+        documentType.disabled = !isStudent;
+        documentType.required = isStudent;
+
+        if (isStudent) {
+            identifierLabel.textContent = 'Número de documento';
+
+            const selected = documentPatterns[documentType.value]
+                || documentPatterns.panamanian_id;
+
+            identifier.placeholder = selected.placeholder;
+            identifier.pattern = selected.pattern;
+            identifier.title = selected.hint;
+            identifierHint.textContent = selected.hint;
+
+        } else {
+            identifierLabel.textContent = 'Código de empleado';
+            identifier.placeholder = 'Ejemplo: DOC-001';
+            identifier.pattern = '^[A-Za-z0-9-]{3,30}$';
+            identifier.title = 'Ingresa el código de empleado asignado por la administración.';
+            identifierHint.textContent =
+                'Ingresa el código de empleado asignado por la administración.';
+        }
+    }
+
+    personType.addEventListener('change', updateIdentityFields);
+    documentType.addEventListener('change', updateIdentityFields);
+
+    identifier.addEventListener('input', function () {
+        identifier.value = identifier.value.toUpperCase().replace(/\s+/g, '');
+    });
+
+    updateIdentityFields();
+});
+</script>
+
 </body>
 </html>
