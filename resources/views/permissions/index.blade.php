@@ -6,17 +6,17 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            background: #E8D8C4;
             padding: 30px;
         }
 
         .container {
-            background: white;
+            background: #fffaf3;
             padding: 25px;
             border-radius: 10px;
         }
 
-        h1 { color: #1e3a5f; }
+        h1 { color: #6D2932; }
 
         table {
             width: 100%;
@@ -26,13 +26,13 @@
 
         th, td {
             padding: 12px;
-            border: 1px solid #ddd;
+            border: 1px solid #ddcbbb;
             text-align: left;
         }
 
         th {
-            background: #1e3a5f;
-            color: white;
+            background: #6D2932;
+            color: #fffaf3;
         }
 
         a, button {
@@ -44,21 +44,22 @@
         }
 
         .add {
-            background: #1e3a5f;
-            color: white;
+            background: #6D2932;
+            color: #fffaf3;
         }
 
         .edit {
-            background: #eab308;
-            color: black;
+            background: #C7B7A3;
+            color: #561C24;
         }
 
         .delete {
-            background: #dc2626;
-            color: white;
+            background: #8f3540;
+            color: #fffaf3;
         }
 
         .success { color: green; }
+            body { color: #561C24; } .container { border: 1px solid #ddcbbb; border-radius: 16px; box-shadow: 0 12px 32px rgba(86,28,36,.08); } th { color: #fffaf3; } td { border-color: #ddcbbb; } a, button { border-radius: 9px; } @media (max-width:700px) { body { padding:14px; } .container { padding:16px; overflow-x:auto; } }
     </style>
 </head>
 <body>
