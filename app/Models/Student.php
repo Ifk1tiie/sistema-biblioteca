@@ -1,10 +1,10 @@
 <?php
 
-namespace App\\Models;
+namespace App\Models;
 
-use Illuminate\\Database\\Eloquent\\Model;
-use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
-use Illuminate\\Database\\Eloquent\\Relations\\HasMany;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Student extends Model
 {
@@ -39,7 +39,7 @@ class Student extends Model
 
     public static function normalizeDocumentNumber(string $value): string
     {
-        return strtoupper(preg_replace('/\\s+/', '', trim($value)) ?? '');
+        return strtoupper(preg_replace('/\s+/', '', trim($value)) ?? '');
     }
 
     public static function documentNumberFormatRule(?string $type): string
