@@ -152,7 +152,10 @@ class AccountActivationController extends Controller
                 ['name' => $roleName],
                 ['description' => $roleName === 'Estudiante' ? 'Cuenta personal de estudiante' : 'Cuenta personal de docente']
             );
-            $permission = Permission::where('name', 'ver_libros')->first();
+            $permission = Permission::firstOrCreate(
+                ['name' => 'ver_libros'],
+                ['description' => 'Consultar y buscar libros del catálogo']
+            );
             if ($permission) {
                 $role->permissions()->syncWithoutDetaching([$permission->id]);
             }
