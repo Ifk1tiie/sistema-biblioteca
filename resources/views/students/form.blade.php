@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     documentType.addEventListener('change', updateDocumentHint);
     documentNumber.addEventListener('input', function () {
-        documentNumber.value = documentNumber.value.toUpperCase().replace(/\\s+/g, '');
+        documentNumber.value = documentNumber.value.toUpperCase().replace(/\s+/g, '');
     });
 
     filterCareers(false);
