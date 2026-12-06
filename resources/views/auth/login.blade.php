@@ -9,10 +9,8 @@
     <style>
         :root {
             --wine: #561C24;
-            --wine-light: #6D2932;
             --taupe: #C7B7A3;
             --cream: #E8D8C4;
-            --panel: #1d1113;
             --text: #f8eee4;
             --muted: #c7b7a3;
             --border: rgba(232, 216, 196, .18);
@@ -45,26 +43,35 @@
             min-height: 590px;
             display: grid;
             grid-template-columns: 1.02fr 1fr;
-            background: rgba(29,17,19,.96);
+            background: #1d1113;
             border: 1px solid rgba(232,216,196,.16);
             border-radius: 26px;
             overflow: hidden;
             box-shadow: 0 30px 90px rgba(0,0,0,.48);
         }
 
+        /* PANEL IZQUIERDO CON IMAGEN DE FONDO */
         .brand-panel {
-            background:
-                linear-gradient(155deg, rgba(83, 25, 38, .96) 0%, rgba(48, 14, 23, .98) 58%, rgba(28, 12, 17, 1) 100%),
-                repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,255,255,.025) 79px 81px);
-            color: #fff;
             position: relative;
             isolation: isolate;
             overflow: hidden;
             min-height: 610px;
-            padding: 78px 48px 42px;
+            padding: 48px 42px 38px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
+            background-image:
+                linear-gradient(
+                    160deg,
+                    rgba(86, 28, 36, .82) 0%,
+                    rgba(72, 24, 34, .65) 38%,
+                    rgba(35, 14, 20, .70) 72%,
+                    rgba(18, 13, 14, .88) 100%
+                ),
+                url("{{ asset('images/biblioteca.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .brand-content {
@@ -75,85 +82,59 @@
         .brand-badge {
             display: inline-flex;
             padding: 7px 12px;
-            border: 1px solid rgba(232,216,196,.3);
+            border: 1px solid rgba(232,216,196,.4);
             border-radius: 999px;
             color: var(--cream);
-            background: rgba(20,10,12,.18);
+            background: rgba(20,10,12,.25);
             font-size: .76rem;
             font-weight: 650;
             letter-spacing: .04em;
+            backdrop-filter: blur(5px);
         }
 
         .brand-panel h2 {
             max-width: 440px;
             margin: 30px 0 14px;
-            font-size: clamp(2rem, 3.2vw, 2.8rem);
-            letter-spacing: -0.045em;
+            font-size: clamp(2rem, 3.2vw, 2.65rem);
+            letter-spacing: -.045em;
             line-height: 1.08;
-            position: relative;
-            z-index: 2;
+            color: #fffaf5;
         }
 
         .brand-panel p {
             max-width: 390px;
             margin: 0;
-            color: #ead5d0;
-            font-size: 1.02rem;
+            color: #f0dfd9;
+            font-size: .96rem;
             line-height: 1.65;
-            position: relative;
-            z-index: 2;
-        }
-
-        .library-art {
-            position: absolute;
-            z-index: 1;
-            width: min(94%, 430px);
-            height: auto;
-            right: -28px;
-            bottom: 58px;
-            margin: 0;
-            opacity: .92;
-            filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .3));
-        }
-
-        .brand-panel::after {
-            content: "";
-            position: absolute;
-            z-index: 0;
-            width: 340px;
-            height: 340px;
-            right: -100px;
-            bottom: 5px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(202, 143, 128, .25), rgba(202, 143, 128, 0) 68%);
-            pointer-events: none;
         }
 
         .brand-perks {
             list-style: none;
             padding: 0;
+            margin: 28px 0 0;
             position: relative;
             z-index: 2;
-            margin: auto 0 0;
-            padding-top: 18px;
             display: grid;
-            gap: 10px;
-            color: rgba(232,216,196,.9);
+            gap: 12px;
+            color: #f5e8dc;
             font-size: .84rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,.75);
         }
 
         .brand-perks li::before {
             content: "✦";
-            color: var(--taupe);
-            margin-right: 9px;
+            color: var(--cream);
+            margin-right: 10px;
         }
 
+        /* PANEL DEL FORMULARIO */
         .form-panel {
             padding: 48px clamp(28px, 5vw, 58px);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            background: linear-gradient(145deg, rgba(29,17,19,.98), rgba(18,13,14,.98));
+            background: linear-gradient(145deg, #1d1113, #120d0e);
         }
 
         .form-header {
@@ -333,23 +314,18 @@
             }
 
             .brand-panel {
-                min-height: 470px;
-                padding: 38px 28px 28px;
-            }
-
-            .library-art {
-                width: min(82%, 340px);
-                right: -20px;
-                bottom: 42px;
+                min-height: 520px;
+                padding: 38px 28px 30px;
+                background-position: center;
             }
 
             .brand-panel h2 {
-                max-width: 300px;
-                font-size: 1.75rem;
+                max-width: 340px;
+                font-size: 1.85rem;
             }
 
             .brand-perks {
-                margin-top: 20px;
+                margin-top: 25px;
             }
 
             .form-panel {
@@ -359,7 +335,8 @@
 
         @media (max-width: 390px) {
             .brand-panel {
-                min-height: 300px;
+                min-height: 480px;
+                padding: 30px 22px 26px;
             }
 
             .form-panel {
@@ -383,55 +360,6 @@
                 administra el inventario de forma segura.
             </p>
         </div>
-
-        <svg class="library-art" viewBox="0 0 360 190" role="img" aria-label="Ilustración de una estantería con libros y un libro abierto">
-            <defs>
-                <linearGradient id="shelfWood" x1="0" x2="1">
-                    <stop offset="0" stop-color="#8d4b45"/>
-                    <stop offset="1" stop-color="#c28a68"/>
-                </linearGradient>
-
-                <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#fff5df"/>
-                    <stop offset="1" stop-color="#d9bfa0"/>
-                </linearGradient>
-            </defs>
-
-            <rect x="22" y="16" width="316" height="112" rx="9" fill="#2b1119" stroke="#a66c63" stroke-width="3"/>
-            <path d="M32 69 H328 M32 118 H328" stroke="url(#shelfWood)" stroke-width="8" stroke-linecap="round"/>
-
-            <g stroke="#e3b58e" stroke-width="2">
-                <rect x="42" y="28" width="22" height="38" rx="3" fill="#8f3544"/>
-                <rect x="68" y="22" width="29" height="44" rx="3" fill="#c17a61"/>
-                <rect x="101" y="31" width="19" height="35" rx="3" fill="#653044"/>
-                <rect x="124" y="19" width="31" height="47" rx="3" fill="#a94f4b"/>
-                <rect x="160" y="27" width="24" height="39" rx="3" fill="#d09a70"/>
-                <rect x="189" y="22" width="27" height="44" rx="3" fill="#743044"/>
-                <rect x="221" y="30" width="20" height="36" rx="3" fill="#b65c5b"/>
-                <rect x="246" y="19" width="32" height="47" rx="3" fill="#8e4b3d"/>
-                <rect x="283" y="27" width="30" height="39" rx="3" fill="#c58b69"/>
-
-                <rect x="48" y="76" width="28" height="40" rx="3" fill="#bd725d"/>
-                <rect x="81" y="82" width="20" height="34" rx="3" fill="#653044"/>
-                <rect x="106" y="74" width="31" height="42" rx="3" fill="#9e3f4a"/>
-                <rect x="142" y="79" width="23" height="37" rx="3" fill="#d09a70"/>
-                <rect x="170" y="73" width="30" height="43" rx="3" fill="#743044"/>
-                <rect x="205" y="80" width="22" height="36" rx="3" fill="#b65c5b"/>
-                <rect x="232" y="74" width="33" height="42" rx="3" fill="#8e4b3d"/>
-                <rect x="270" y="80" width="21" height="36" rx="3" fill="#d09a70"/>
-                <rect x="296" y="73" width="23" height="43" rx="3" fill="#9e3f4a"/>
-            </g>
-
-            <path d="M18 130 H342 L330 140 H30 Z" fill="url(#shelfWood)"/>
-
-            <g transform="translate(87 123)">
-                <path d="M0 14 Q40 -1 91 17 V57 Q43 40 0 55 Z" fill="url(#paper)" stroke="#d8b68f" stroke-width="2"/>
-                <path d="M91 17 Q141 -1 182 14 V55 Q137 40 91 57 Z" fill="#f8e8ce" stroke="#d8b68f" stroke-width="2"/>
-                <path d="M91 17 V57" stroke="#b98c6d" stroke-width="2"/>
-                <path d="M14 24 Q47 15 76 27 M14 34 Q48 25 76 37 M106 27 Q137 15 168 24 M106 37 Q137 25 168 34" fill="none" stroke="#c6a486" stroke-width="2" stroke-linecap="round"/>
-                <path d="M4 59 Q45 48 91 64 Q137 48 178 59" fill="none" stroke="#e4c5a2" stroke-width="4" stroke-linecap="round"/>
-            </g>
-        </svg>
 
         <ul class="brand-perks">
             <li>Búsqueda rápida por título, autor y categoría</li>
