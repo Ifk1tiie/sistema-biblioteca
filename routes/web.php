@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountActivationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\BookRequestController;
@@ -27,9 +28,15 @@ Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redi
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+
+    Route::get('/register', [AccountActivationController::class, 'show'])->name('register');
+    Route::post('/register', [AccountActivationController::class, 'sendCode'])->middleware('throttle:3,10')->name('register.store');
+    Route::get('/register/verify', [AccountActivationController::class, 'showVerify'])->name('register.verify');
+    Route::post('/register/verify', [AccountActivationController::class, 'verify'])->middleware('throttle:5,10')->name('register.verify.store');
+    Route::get('/register/password', [AccountActivationController::class, 'showPassword'])->name('register.password');
+    Route::post('/register/password', [AccountActivationController::class, 'complete'])->middleware('throttle:5,10')->name('register.password.store');
 });
+
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
@@ -61,12 +68,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('students', StudentController::class)->middleware('permission:gestionar_estudiantes');
     Route::resource('teachers', TeacherController::class)->middleware('permission:gestionar_docentes');
 
-    // Reservas del estudiante autenticado: nunca recibe un student_id desde el formulario.
     Route::get('mis-reservas', [StudentReservationController::class, 'index'])->name('student.reservations.index');
     Route::get('mis-reservas/crear', [StudentReservationController::class, 'create'])->name('student.reservations.create');
     Route::post('mis-reservas', [StudentReservationController::class, 'store'])->name('student.reservations.store');
 
-    // Administración de todas las reservas y aprobación/devolución.
     Route::resource('reservations', ReservationController::class)->only(['index', 'create', 'store', 'destroy'])->middleware('permission:gestionar_reservas');
     Route::patch('reservations/{reservation}/status', [ReservationController::class, 'updateStatus'])->middleware('permission:gestionar_reservas')->name('reservations.status');
 

@@ -28,10 +28,12 @@ class DatabaseSeeder extends Seeder
         ];
         $permissions = collect($definitions)->map(fn ($description, $name) => Permission::firstOrCreate(['name' => $name], ['description' => $description]));
         $adminRole = Role::firstOrCreate(['name' => 'Administrador'], ['description' => 'Acceso total al panel de administración y gestión de la biblioteca']);
-        $readerRole = Role::firstOrCreate(['name' => 'Lector'], ['description' => 'Cuenta de estudiante para consultar el catálogo y solicitar reservas']);
+        $studentRole = Role::firstOrCreate(['name' => 'Estudiante'], ['description' => 'Cuenta personal de estudiante para consultar el catálogo y gestionar sus reservas']);
+        Role::firstOrCreate(['name' => 'Docente'], ['description' => 'Cuenta personal de docente de la biblioteca']);
         $adminRole->permissions()->syncWithoutDetaching($permissions->pluck('id'));
         $viewBooksPermission = Permission::where('name', 'ver_libros')->first();
-        $readerRole->permissions()->syncWithoutDetaching([$viewBooksPermission->id]);
+        $studentRole->permissions()->syncWithoutDetaching([$viewBooksPermission->id]);
+        Role::where('name', 'Docente')->first()->permissions()->syncWithoutDetaching([$viewBooksPermission->id]);
 
         $adminUser = User::firstOrCreate(['email' => 'admin@biblioteca.local'], [
             'name' => 'Admin', 'password' => Hash::make('Password123!'),

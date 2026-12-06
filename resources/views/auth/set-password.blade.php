@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crear contraseña - Biblioteca Digital</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;padding:20px}.card{width:100%;max-width:460px;background:white;border-radius:18px;padding:32px;box-shadow:0 20px 50px #0005}h1{margin-top:0;color:#172554}p{color:#64748b;line-height:1.5}label{display:block;font-weight:600;margin:16px 0 7px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}button{width:100%;padding:13px;margin-top:20px;background:#2563eb;color:white;border:0;border-radius:9px;font-weight:bold;cursor:pointer}.hint{font-size:13px;color:#64748b}.error{color:#b91c1c}
+</style></head><body><main class="card"><h1>Crea tu contraseña</h1><p>La verificación fue correcta. Crea una contraseña personal para tu cuenta.</p>
+@if($errors->any())<p class="error">{{ $errors->first() }}</p>@endif
+<form method="POST" action="{{ route('register.password.store') }}">@csrf<label for="password">Contraseña</label><input id="password" type="password" name="password" minlength="8" autocomplete="new-password" required><p class="hint">Mínimo 8 caracteres, con mayúsculas, minúsculas, números y símbolos.</p><label for="password_confirmation">Confirmar contraseña</label><input id="password_confirmation" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required><button type="submit">Activar mi cuenta</button></form>
+</main></body></html>

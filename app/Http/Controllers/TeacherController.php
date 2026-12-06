@@ -32,7 +32,7 @@ class TeacherController extends Controller
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
             'specialty' => ['nullable', 'string', 'max:150'],
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('teachers', 'email')->ignore($teacher?->id)],
+            'email' => ['required', 'email', 'max:191', Rule::unique('teachers', 'email')->ignore($teacher?->id), Rule::unique('users', 'email')->ignore($teacher?->user_id)],
             'user_id' => ['nullable', 'integer', Rule::exists('users', 'id'), Rule::unique('teachers', 'user_id')->ignore($teacher?->id)],
         ]);
     }

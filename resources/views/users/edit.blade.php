@@ -122,7 +122,9 @@
             id="password"
             name="password"
             placeholder="Dejar vacío para conservar la actual"
+            minlength="8"
         >
+        <small>Si cambias la contraseña: mínimo 8 caracteres con mayúsculas, minúsculas, números y símbolos.</small>
 
         <label>Roles del usuario</label>
 

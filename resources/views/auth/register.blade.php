@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Crear cuenta — Biblioteca Digital</title>
+    <title>Activar cuenta — Biblioteca Digital</title>
+
     <style>
         :root {
             --wine: #561C24;
@@ -20,7 +21,10 @@
             --danger-text: #ffd7d7;
         }
 
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
 
         body {
             margin: 0;
@@ -52,7 +56,7 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: 38px 38px;
+            padding: 38px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -91,12 +95,8 @@
             filter: blur(16px);
         }
 
-        .brand-top, .brand-perks { position: relative; z-index: 1; }
-        .brand-name { display: inline-flex; align-items: center; gap: 10px; font-size: 1.02rem; font-weight: 700; letter-spacing: -.02em; }
-        .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: var(--wine); background: var(--cream); font-size: 1.1rem; }
         .brand-badge {
             display: inline-flex;
-            margin-top: 30px;
             padding: 7px 12px;
             border: 1px solid rgba(232,216,196,.3);
             border-radius: 999px;
@@ -104,12 +104,38 @@
             background: rgba(20,10,12,.18);
             font-size: .76rem;
             font-weight: 650;
-            letter-spacing: .04em;
         }
-        .brand-panel h2 { max-width: 360px; margin: 18px 0 10px; font-size: clamp(1.8rem, 3vw, 2.35rem); line-height: 1.13; letter-spacing: -.04em; }
-        .brand-panel p { max-width: 350px; margin: 0; color: rgba(232,216,196,.82); font-size: .94rem; line-height: 1.65; }
-        .brand-perks { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; color: rgba(232,216,196,.9); font-size: .82rem; }
-        .brand-perks li::before { content: "✦"; color: var(--taupe); margin-right: 9px; }
+
+        .brand-panel h2 {
+            max-width: 360px;
+            margin: 24px 0 12px;
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            line-height: 1.13;
+        }
+
+        .brand-panel p {
+            max-width: 350px;
+            color: rgba(232,216,196,.82);
+            font-size: .94rem;
+            line-height: 1.65;
+        }
+
+        .brand-perks {
+            position: relative;
+            z-index: 1;
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 12px;
+            color: rgba(232,216,196,.9);
+            font-size: .84rem;
+        }
+
+        .brand-perks li::before {
+            content: "✦";
+            color: var(--taupe);
+            margin-right: 9px;
+        }
 
         .form-panel {
             padding: 48px clamp(28px, 5vw, 58px);
@@ -118,19 +144,71 @@
             justify-content: center;
             background: linear-gradient(145deg, rgba(29,17,19,.98), rgba(18,13,14,.98));
         }
-        .form-header { margin-bottom: 28px; }
-        .form-header .eyebrow { display: block; margin-bottom: 12px; color: var(--taupe); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-        .form-header h1 { margin: 0 0 9px; color: var(--cream); font-size: clamp(1.8rem, 3vw, 2.2rem); letter-spacing: -.04em; }
-        .form-header p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 
-        .alert-error { margin-bottom: 18px; padding: 12px 14px; border: 1px solid var(--danger-border); border-radius: 12px; color: var(--danger-text); background: var(--danger-bg); font-size: .85rem; }
-        .alert-error ul { margin: 0; padding-left: 18px; }
-        .field { margin-bottom: 17px; }
-        .field label { display: block; margin-bottom: 7px; color: var(--cream); font-size: .82rem; font-weight: 600; }
-        .input-wrap { position: relative; }
-        .input-wrap input {
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header .eyebrow {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--taupe);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .form-header h1 {
+            margin: 0 0 9px;
+            color: var(--cream);
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+        }
+
+        .form-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        .alert-error {
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border: 1px solid var(--danger-border);
+            border-radius: 12px;
+            color: var(--danger-text);
+            background: var(--danger-bg);
+            font-size: .85rem;
+        }
+
+        .alert-status {
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border: 1px solid rgba(199,183,163,.35);
+            border-radius: 12px;
+            color: var(--cream);
+            background: rgba(199,183,163,.10);
+            font-size: .85rem;
+            line-height: 1.5;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--cream);
+            font-size: .84rem;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field select {
             width: 100%;
-            min-height: 46px;
+            min-height: 47px;
             padding: 11px 14px;
             border: 1px solid var(--border);
             border-radius: 11px;
@@ -138,16 +216,32 @@
             color: var(--cream);
             background: rgba(232,216,196,.07);
             font-size: .9rem;
-            transition: border-color .18s, background .18s, box-shadow .18s;
         }
-        .input-wrap input::placeholder { color: rgba(199,183,163,.58); }
-        .input-wrap input:focus { border-color: var(--taupe); background: rgba(232,216,196,.11); box-shadow: 0 0 0 3px rgba(199,183,163,.13); }
-        .toggle-pass { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 5px 7px; border: 0; color: var(--taupe); background: transparent; font-size: .78rem; font-weight: 650; cursor: pointer; }
-        .toggle-pass:hover { color: var(--cream); }
-        .form-options { display: flex; align-items: center; justify-content: space-between; margin: 1px 0 20px; color: var(--muted); font-size: .82rem; }
-        .remember-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-        .remember-label input { accent-color: var(--taupe); }
-        .hint { display: block; margin-top: 6px; color: var(--muted); font-size: .76rem; }
+
+        .field select option {
+            color: #1d1113;
+            background: #E8D8C4;
+        }
+
+        .field input::placeholder {
+            color: rgba(199,183,163,.58);
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--taupe);
+            background: rgba(232,216,196,.11);
+            box-shadow: 0 0 0 3px rgba(199,183,163,.13);
+        }
+
+        .hint {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: .77rem;
+            line-height: 1.5;
+        }
+
         .btn-submit {
             width: 100%;
             min-height: 47px;
@@ -162,156 +256,173 @@
             cursor: pointer;
             transition: background .18s, transform .1s;
         }
-        .btn-submit:hover { background: var(--taupe); }
-        .btn-submit:active { transform: scale(.99); }
-        .register-box, .login-box { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .84rem; }
-        .register-link, .login-link { display: inline-block; margin-top: 8px; color: var(--cream); font-weight: 700; text-decoration: none; }
-        .register-link:hover, .login-link:hover { color: var(--taupe); text-decoration: underline; }
+
+        .btn-submit:hover {
+            background: var(--taupe);
+        }
+
+        .btn-submit:active {
+            transform: scale(.99);
+        }
+
+        .login-box {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            font-size: .84rem;
+        }
+
+        .login-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            color: var(--taupe);
+            text-decoration: underline;
+        }
 
         @media (max-width: 760px) {
             body { padding: 14px; }
-            .auth-shell { max-width: 520px; grid-template-columns: 1fr; min-height: 0; }
-            .brand-panel { min-height: 280px; padding: 27px 25px; }
-            .brand-panel::before { width: 190px; height: 190px; left: 75%; top: 56%; opacity: .55; }
-            .brand-panel h2 { max-width: 300px; font-size: 1.75rem; }
+
+            .auth-shell {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+                min-height: 0;
+            }
+
+            .brand-panel {
+                min-height: 280px;
+                padding: 27px 25px;
+            }
+
+            .brand-panel::before {
+                width: 190px;
+                height: 190px;
+                left: 75%;
+                top: 56%;
+                opacity: .55;
+            }
+
+            .brand-panel h2 {
+                max-width: 300px;
+                font-size: 1.75rem;
+            }
+
             .brand-perks { margin-top: 30px; }
+
             .form-panel { padding: 34px 25px; }
         }
+
         @media (max-width: 390px) {
             .brand-panel { min-height: 300px; }
             .form-panel { padding: 30px 20px; }
         }
     </style>
 </head>
+
 <body>
 <div class="auth-shell">
+
     <aside class="brand-panel">
         <div>
-            <span class="brand-badge">Registro de Lector</span>
-            <h2>Únete a la biblioteca en segundos</h2>
-            <p>Crea tu cuenta estándar para consultar títulos, revisar existencias y explorar categorías.</p>
+            <span class="brand-badge">Activación segura</span>
+
+            <h2>Bienvenido a la Biblioteca Digital</h2>
+
+            <p>
+                Activa tu cuenta institucional para consultar el catálogo,
+                revisar la disponibilidad de libros y acceder a los servicios
+                de la biblioteca.
+            </p>
         </div>
 
         <ul class="brand-perks">
-            <li>Cuenta asignada automáticamente al rol Lector</li>
-            <li>Acceso inmediato al catálogo actualizado</li>
-            <li>Validación segura de datos y contraseñas</li>
+            <li>Registro exclusivo para estudiantes y docentes</li>
+            <li>Verificación mediante correo institucional</li>
+            <li>Protección de los datos de tu expediente</li>
         </ul>
     </aside>
 
     <main class="form-panel">
+
         <div class="form-header">
-            <h1>Crear cuenta</h1>
-            <p>Completa tus datos para registrarte.</p>
+            <span class="eyebrow">Biblioteca Digital</span>
+            <h1>Activar cuenta</h1>
+            <p>
+                Ingresa los datos de tu expediente. Enviaremos un código
+                al correo institucional registrado por la administración.
+            </p>
         </div>
 
-        @if ($errors->any())
-            <div class="alert-error" role="alert">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+        @if (session('status'))
+            <div class="alert-status" role="status">
+                {{ session('status') }}
             </div>
         @endif
 
-        <form method="POST" action="{{ route('register.store') }}" novalidate>
+        @if ($errors->any())
+            <div class="alert-error" role="alert">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('register.store') }}">
             @csrf
 
             <div class="field">
-                <label for="name">Nombre completo</label>
-                <div class="input-wrap">
-                    <input
-                        id="name"
-                        type="text"
-                        name="name"
-                        value="{{ old('name') }}"
-                        placeholder="Tu nombre"
-                        minlength="2"
-                        maxlength="120"
-                        required
-                        autofocus
-                        autocomplete="name"
-                    >
-                </div>
+                <label for="person_type">Tipo de cuenta</label>
+
+                <select id="person_type" name="person_type" required>
+                    <option value="student" @selected(old('person_type') === 'student')>
+                        Estudiante
+                    </option>
+
+                    <option value="teacher" @selected(old('person_type') === 'teacher')>
+                        Docente
+                    </option>
+                </select>
             </div>
 
             <div class="field">
-                <label for="email">Correo electrónico</label>
-                <div class="input-wrap">
-                    <input
-                        id="email"
-                        type="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="correo@ejemplo.com"
-                        maxlength="191"
-                        required
-                        autocomplete="email"
-                    >
-                </div>
+                <label for="identifier">CIP o código de empleado</label>
+
+                <input
+                    id="identifier"
+                    type="text"
+                    name="identifier"
+                    value="{{ old('identifier') }}"
+                    maxlength="40"
+                    placeholder="Ingresa tu identificación"
+                    required
+                    autocomplete="off"
+                >
+
+                <span class="hint">
+                    Utiliza el CIP registrado en tu expediente o el código
+                    de empleado asignado por la administración.
+                </span>
             </div>
 
-            <div class="field">
-                <label for="password">Contraseña</label>
-                <div class="input-wrap">
-                    <input
-                        id="password"
-                        type="password"
-                        name="password"
-                        placeholder="••••••••"
-                        minlength="8"
-                        maxlength="255"
-                        required
-                        autocomplete="new-password"
-                    >
-                    <button type="button" class="toggle-pass" id="togglePassword">Mostrar</button>
-                </div>
-                <span class="hint">Mínimo 8 caracteres.</span>
-            </div>
-
-            <div class="field">
-                <label for="password_confirmation">Confirmar contraseña</label>
-                <div class="input-wrap">
-                    <input
-                        id="password_confirmation"
-                        type="password"
-                        name="password_confirmation"
-                        placeholder="••••••••"
-                        minlength="8"
-                        maxlength="255"
-                        required
-                        autocomplete="new-password"
-                    >
-                </div>
-            </div>
-
-            <button type="submit" class="btn-submit">Registrarme</button>
+            <button type="submit" class="btn-submit">
+                Enviar código de verificación
+            </button>
         </form>
 
         <div class="login-box">
             <span>¿Ya tienes una cuenta?</span><br>
-            <a href="{{ route('login') }}" class="login-link">Iniciar sesión</a>
+
+            <a href="{{ route('login') }}" class="login-link">
+                Iniciar sesión
+            </a>
         </div>
+
     </main>
 </div>
-
-<script>
-    (function () {
-        const btn = document.getElementById('togglePassword');
-        const pass = document.getElementById('password');
-        const confirmPass = document.getElementById('password_confirmation');
-        if (!btn || !pass) return;
-
-        btn.addEventListener('click', function () {
-            const nextType = pass.getAttribute('type') === 'password' ? 'text' : 'password';
-            pass.setAttribute('type', nextType);
-            if (confirmPass) {
-                confirmPass.setAttribute('type', nextType);
-            }
-            btn.textContent = nextType === 'text' ? 'Ocultar' : 'Mostrar';
-        });
-    })();
-</script>
 </body>
 </html>
