@@ -1,78 +1,25 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Administración de permisos</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #E8D8C4;
-            padding: 30px;
-        }
+@extends('layouts.catalog')
 
-        .container {
-            background: #fffaf3;
-            padding: 25px;
-            border-radius: 10px;
-        }
+@section('title', 'Administración de permisos')
 
-        h1 { color: #6D2932; }
+@section('content')
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <div>
+        <h1 style="margin:0 0 6px">Administración de permisos</h1>
+        <p style="margin:0;color:#76565a">Consulta y administra los permisos del sistema.</p>
+    </div>
+    <a href="{{ route('permissions.create') }}" class="btn">Crear permiso</a>
+</div>
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+@if (session('success'))
+    <p style="color:#386641">{{ session('success') }}</p>
+@endif
 
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddcbbb;
-            text-align: left;
-        }
+@if (session('error'))
+    <p style="color:#8f3540">{{ session('error') }}</p>
+@endif
 
-        th {
-            background: #6D2932;
-            color: #fffaf3;
-        }
-
-        a, button {
-            padding: 8px 12px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .add {
-            background: #6D2932;
-            color: #fffaf3;
-        }
-
-        .edit {
-            background: #C7B7A3;
-            color: #561C24;
-        }
-
-        .delete {
-            background: #8f3540;
-            color: #fffaf3;
-        }
-
-        .success { color: green; }
-            body { color: #561C24; } .container { border: 1px solid #ddcbbb; border-radius: 16px; box-shadow: 0 12px 32px rgba(86,28,36,.08); } th { color: #fffaf3; } td { border-color: #ddcbbb; } a, button { border-radius: 9px; } @media (max-width:700px) { body { padding:14px; } .container { padding:16px; overflow-x:auto; } }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <h1>Administración de permisos</h1>
-
-    <a href="{{ route('permissions.create') }}" class="add">Crear permiso</a>
-
-    @if (session('success'))
-        <p class="success">{{ session('success') }}</p>
-    @endif
-
+<div class="table-wrap" style="background:#fffaf3;border:1px solid #ddcbbb;padding:12px;border-radius:12px">
     <table>
         <thead>
             <tr>
@@ -82,26 +29,18 @@
                 <th>Acciones</th>
             </tr>
         </thead>
-
         <tbody>
             @forelse ($permissions as $permission)
                 <tr>
                     <td>{{ $permission->id }}</td>
                     <td>{{ $permission->name }}</td>
                     <td>{{ $permission->description }}</td>
-                    <td>
-                        <a href="{{ route('permissions.edit', $permission) }}"
-                           class="edit">Editar</a>
-
-                        <form action="{{ route('permissions.destroy', $permission) }}"
-                              method="POST" style="display:inline;">
+                    <td style="white-space:nowrap">
+                        <a href="{{ route('permissions.edit', $permission) }}" class="edit">Editar</a>
+                        <form action="{{ route('permissions.destroy', $permission) }}" method="POST" style="display:inline">
                             @csrf
                             @method('DELETE')
-
-                            <button type="submit" class="delete"
-                                onclick="return confirm('¿Eliminar este permiso?')">
-                                Eliminar
-                            </button>
+                            <button type="submit" class="delete" onclick="return confirm('¿Eliminar este permiso?')">Eliminar</button>
                         </form>
                     </td>
                 </tr>
@@ -112,9 +51,25 @@
             @endforelse
         </tbody>
     </table>
-
-    {{ $permissions->links() }}
 </div>
 
-</body>
-</html>
+@if ($permissions->hasPages())
+    <nav aria-label="Paginación de permisos" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px">
+        @if ($permissions->onFirstPage())
+            <span style="padding:8px 13px;border-radius:8px;background:#e4d7ca;color:#8b7770">Anterior</span>
+        @else
+            <a href="{{ $permissions->previousPageUrl() }}" class="btn btn-gray">Anterior</a>
+        @endif
+
+        <span style="color:#561C24;font-size:.9rem">
+            Página {{ $permissions->currentPage() }} de {{ $permissions->lastPage() }}
+        </span>
+
+        @if ($permissions->hasMorePages())
+            <a href="{{ $permissions->nextPageUrl() }}" class="btn">Siguiente</a>
+        @else
+            <span style="padding:8px 13px;border-radius:8px;background:#e4d7ca;color:#8b7770">Siguiente</span>
+        @endif
+    </nav>
+@endif
+@endsection
