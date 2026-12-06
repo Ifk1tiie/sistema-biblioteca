@@ -6,6 +6,7 @@
 <div style="background:white;padding:20px;border-radius:12px">
     <p><b>Tipo de documento:</b> {{ $student->document_type_label }}</p>
     <p><b>Número de documento:</b> {{ $student->document_number ?? $student->cip }}</p>
+    <p><b>Verificación del documento:</b> {{ $student->document_verified_at ? 'Verificado por administración' : 'Pendiente de revisión' }}</p>
     <p><b>Facultad:</b> {{ $student->faculty?->name ?? 'No asignada' }}</p>
     <p><b>Carrera:</b> {{ $student->careerRecord?->name ?? $student->career }}</p>
     <p><b>Fecha de nacimiento:</b> {{ $student->birth_date?->format('d/m/Y') ?? 'No indicada' }}</p>
