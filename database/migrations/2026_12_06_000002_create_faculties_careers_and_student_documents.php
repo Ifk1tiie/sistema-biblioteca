@@ -118,6 +118,7 @@ return new class extends Migration {
         Schema::table('students', function (Blueprint $table) {
             $table->string('document_type', 30)->default('panamanian_id');
             $table->string('document_number', 40)->nullable()->unique();
+            $table->timestamp('document_verified_at')->nullable();
             $table->foreignId('faculty_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('career_id')->nullable()->constrained()->nullOnDelete();
         });
@@ -134,7 +135,7 @@ return new class extends Migration {
             $table->dropForeign(['career_id']);
             $table->dropForeign(['faculty_id']);
             $table->dropUnique(['document_number']);
-            $table->dropColumn(['career_id', 'faculty_id', 'document_number', 'document_type']);
+            $table->dropColumn(['career_id', 'faculty_id', 'document_verified_at', 'document_number', 'document_type']);
         });
 
         Schema::dropIfExists('careers');
