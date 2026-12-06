@@ -9,6 +9,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\StudentReservationController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
 use App\Models\Book;
@@ -60,6 +61,12 @@ Route::middleware('auth')->group(function () {
     Route::resource('students', StudentController::class)->middleware('permission:gestionar_estudiantes');
     Route::resource('teachers', TeacherController::class)->middleware('permission:gestionar_docentes');
 
+    // Reservas del estudiante autenticado: nunca recibe un student_id desde el formulario.
+    Route::get('mis-reservas', [StudentReservationController::class, 'index'])->name('student.reservations.index');
+    Route::get('mis-reservas/crear', [StudentReservationController::class, 'create'])->name('student.reservations.create');
+    Route::post('mis-reservas', [StudentReservationController::class, 'store'])->name('student.reservations.store');
+
+    // Administración de todas las reservas y aprobación/devolución.
     Route::resource('reservations', ReservationController::class)->only(['index', 'create', 'store', 'destroy'])->middleware('permission:gestionar_reservas');
     Route::patch('reservations/{reservation}/status', [ReservationController::class, 'updateStatus'])->middleware('permission:gestionar_reservas')->name('reservations.status');
 
