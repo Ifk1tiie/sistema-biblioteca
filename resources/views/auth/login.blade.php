@@ -50,10 +50,14 @@
                 linear-gradient(155deg, rgba(83, 25, 38, .96) 0%, rgba(48, 14, 23, .98) 58%, rgba(28, 12, 17, 1) 100%),
                 repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,255,255,.025) 79px 81px);
             color: #fff;
-            padding: 40px 34px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 610px;
+            padding: 78px 48px 42px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
         }
 
         .brand-badge {
@@ -71,31 +75,57 @@
         }
 
         .brand-panel h2 {
-            margin: 22px 0 10px;
-            font-size: 1.85rem;
-            line-height: 1.2;
+            max-width: 440px;
+            margin: 30px 0 14px;
+            font-size: clamp(2rem, 3.2vw, 2.8rem);
+            letter-spacing: -0.045em;
+            line-height: 1.08;
+            position: relative;
+            z-index: 2;
         }
 
         .brand-panel p {
+            max-width: 390px;
             margin: 0;
             color: #ead5d0;
-            font-size: 0.95rem;
-            line-height: 1.55;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            position: relative;
+            z-index: 2;
         }
 
         .library-art {
-            width: 100%;
-            max-width: 330px;
-            height: 178px;
-            margin: 22px auto 8px;
-            display: block;
-            filter: drop-shadow(0 15px 18px rgba(0, 0, 0, .22));
+            position: absolute;
+            z-index: 1;
+            width: min(94%, 430px);
+            height: auto;
+            right: -28px;
+            bottom: 58px;
+            margin: 0;
+            opacity: .92;
+            filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .3));
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            width: 340px;
+            height: 340px;
+            right: -100px;
+            bottom: 5px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(202, 143, 128, .25), rgba(202, 143, 128, 0) 68%);
+            pointer-events: none;
         }
 
         .brand-perks {
             list-style: none;
             padding: 0;
-            margin: 28px 0 0;
+            position: relative;
+            z-index: 2;
+            margin: auto 0 0;
+            padding-top: 18px;
             display: grid;
             gap: 10px;
             font-size: 0.88rem;
@@ -264,7 +294,13 @@
                 grid-template-columns: 1fr;
             }
             .brand-panel {
-                padding: 28px 24px;
+                min-height: 470px;
+                padding: 38px 28px 28px;
+            }
+            .library-art {
+                width: min(82%, 340px);
+                right: -20px;
+                bottom: 42px;
             }
             .form-panel {
                 padding: 28px 24px;
