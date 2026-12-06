@@ -12,25 +12,26 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            background: #F5EBDD;
             padding: 30px;
         }
 
         .container {
             max-width: 500px;
             margin: auto;
-            background: white;
+            background: #FFFAF3;
             padding: 30px;
             border-radius: 10px;
         }
 
         h1 {
-            color: #1e3a5f;
+            color: #561C24;
         }
 
         label {
             display: block;
             margin-top: 15px;
+            color: #561C24;
         }
 
         input[type="text"],
@@ -39,6 +40,10 @@
             width: 100%;
             padding: 10px;
             margin-top: 5px;
+            border: 1px solid #D8C2AC;
+            border-radius: 7px;
+            background: #fffdf9;
+            color: #3E2925;
         }
 
         .role {
@@ -47,6 +52,7 @@
 
         .role input {
             width: auto;
+            accent-color: #7B2635;
         }
 
         .role label {
@@ -65,17 +71,21 @@
         }
 
         button {
-            background: #1e3a5f;
-            color: white;
+            background: #7B2635;
+            color: #FFFAF3;
         }
 
         a {
-            background: #64748b;
-            color: white;
+            background: #E8D8C4;
+            color: #561C24;
         }
 
         .error {
-            color: red;
+            color: #9B2525;
+            background: #FCE8E8;
+            border: 1px solid #E9BABA;
+            padding: 12px 15px;
+            border-radius: 8px;
             font-size: 14px;
         }
     </style>
