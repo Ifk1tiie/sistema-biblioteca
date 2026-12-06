@@ -1,0 +1,7 @@
+@extends('layouts.catalog') @section('title','Solicitudes de libros') @section('content')
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>Solicitudes de libros</h1><a class="btn" href="{{ route('book-requests.create') }}">Solicitar libro</a></div>
+@if(session('success'))<p>{{ session('success') }}</p>@endif
+<div style="background:white;padding:12px;border-radius:12px;overflow:auto"><table><thead><tr><th>Solicitante</th><th>Título</th><th>Autor</th><th>Área</th><th>Motivo</th><th>Estado</th>@if(auth()->user()->roles()->whereRaw('LOWER(name) IN (?, ?)', ['admin','administrador'])->exists())<th>Gestión</th>@endif</tr></thead><tbody>
+@forelse($requests as $item)<tr><td>{{ $item->user->name }}</td><td>{{ $item->title }}</td><td>{{ $item->author ?? '—' }}</td><td>{{ $item->subject ?? '—' }}</td><td>{{ $item->reason ?? '—' }}</td><td>{{ ucfirst($item->status) }}</td>
+@if(auth()->user()->roles()->whereRaw('LOWER(name) IN (?, ?)', ['admin','administrador'])->exists())<td><form method="POST" action="{{ route('book-requests.update',$item) }}">@csrf @method('PATCH')<select name="status">@foreach(['pendiente','aprobada','rechazada','comprado'] as $s)<option value="{{ $s }}" @selected($item->status===$s)>{{ ucfirst($s) }}</option>@endforeach</select><button class="btn">Actualizar</button></form></td>@endif</tr>
+@empty<tr><td colspan="7">No hay solicitudes.</td></tr>@endforelse</tbody></table></div><div style="margin-top:16px">{{ $requests->links() }}</div>@endsection
