@@ -19,6 +19,7 @@
         <thead>
             <tr>
                 <th>Documento</th>
+                <th>Verificación</th>
                 <th>Nombre</th>
                 <th>Facultad</th>
                 <th>Carrera</th>
@@ -30,6 +31,7 @@
         @forelse($students as $student)
             <tr>
                 <td>{{ $student->document_type_label }}: {{ $student->document_number ?? $student->cip }}</td>
+                <td>{{ $student->document_verified_at ? 'Verificado' : 'Pendiente de revisión' }}</td>
                 <td>{{ $student->full_name }}</td>
                 <td>{{ $student->faculty?->name ?? 'No asignada' }}</td>
                 <td>{{ $student->careerRecord?->name ?? $student->career }}</td>
@@ -45,7 +47,7 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="6">No hay estudiantes registrados.</td></tr>
+            <tr><td colspan="7">No hay estudiantes registrados.</td></tr>
         @endforelse
         </tbody>
     </table>
