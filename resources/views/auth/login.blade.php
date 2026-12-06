@@ -7,10 +7,10 @@
     <title>Iniciar sesión — Biblioteca Digital</title>
     <style>
         :root {
-            --bg-dark: #0b1120;
+            --bg-dark: #180b0e;
             --card-bg: #ffffff;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
+            --primary: #7f1d2d;
+            --primary-hover: #641525;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
@@ -30,7 +30,7 @@
             display: grid;
             place-items: center;
             padding: 20px;
-            background: radial-gradient(circle at top left, #1e3a8a 0%, var(--bg-dark) 55%, #020617 100%);
+            background: radial-gradient(circle at 15% 10%, #5b1d2b 0%, #241014 48%, #10090b 100%);
             color: var(--text-main);
         }
 
@@ -46,7 +46,9 @@
         }
 
         .brand-panel {
-            background: linear-gradient(155deg, #1d4ed8 0%, #0f172a 100%);
+            background:
+                linear-gradient(155deg, rgba(83, 25, 38, .96) 0%, rgba(48, 14, 23, .98) 58%, rgba(28, 12, 17, 1) 100%),
+                repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,255,255,.025) 79px 81px);
             color: #fff;
             padding: 40px 34px;
             display: flex;
@@ -76,9 +78,18 @@
 
         .brand-panel p {
             margin: 0;
-            color: #cbd5e1;
+            color: #ead5d0;
             font-size: 0.95rem;
             line-height: 1.55;
+        }
+
+        .library-art {
+            width: 100%;
+            max-width: 330px;
+            height: 178px;
+            margin: 22px auto 8px;
+            display: block;
+            filter: drop-shadow(0 15px 18px rgba(0, 0, 0, .22));
         }
 
         .brand-perks {
@@ -88,12 +99,12 @@
             display: grid;
             gap: 10px;
             font-size: 0.88rem;
-            color: #e2e8f0;
+            color: #f4e8e2;
         }
 
         .brand-perks li::before {
             content: "✓ ";
-            color: #60a5fa;
+            color: #e6b78d;
             font-weight: 700;
             margin-right: 4px;
         }
@@ -163,7 +174,7 @@
             outline: none;
             background: #fff;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            box-shadow: 0 0 0 3px rgba(127, 29, 45, 0.14);
         }
 
         .toggle-pass {
@@ -236,8 +247,8 @@
             margin-top: 8px;
             padding: 9px 16px;
             border-radius: 10px;
-            border: 1px solid #bfdbfe;
-            background: #eff6ff;
+            border: 1px solid #ead2d5;
+            background: #fbf2f2;
             color: var(--primary);
             font-weight: 600;
             text-decoration: none;
@@ -245,7 +256,7 @@
         }
 
         .register-link:hover {
-            background: #dbeafe;
+            background: #f5e5e7;
         }
 
         @media (max-width: 760px) {
@@ -269,6 +280,53 @@
             <h2>Tu espacio de lectura y control de libros</h2>
             <p>Consulta el catálogo disponible, revisa categorías y administra el inventario de forma segura.</p>
         </div>
+
+        <svg class="library-art" viewBox="0 0 360 190" role="img" aria-label="Ilustración de una estantería con libros y un libro abierto">
+            <defs>
+                <linearGradient id="shelfWood" x1="0" x2="1">
+                    <stop offset="0" stop-color="#8d4b45"/>
+                    <stop offset="1" stop-color="#c28a68"/>
+                </linearGradient>
+                <linearGradient id="bookRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#b65c5b"/>
+                    <stop offset="1" stop-color="#682331"/>
+                </linearGradient>
+                <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fff5df"/>
+                    <stop offset="1" stop-color="#d9bfa0"/>
+                </linearGradient>
+            </defs>
+            <rect x="22" y="16" width="316" height="112" rx="9" fill="#2b1119" stroke="#a66c63" stroke-width="3"/>
+            <path d="M32 69 H328 M32 118 H328" stroke="url(#shelfWood)" stroke-width="8" stroke-linecap="round"/>
+            <g stroke="#e3b58e" stroke-width="2">
+                <rect x="42" y="28" width="22" height="38" rx="3" fill="#8f3544"/>
+                <rect x="68" y="22" width="29" height="44" rx="3" fill="#c17a61"/>
+                <rect x="101" y="31" width="19" height="35" rx="3" fill="#653044"/>
+                <rect x="124" y="19" width="31" height="47" rx="3" fill="#a94f4b"/>
+                <rect x="160" y="27" width="24" height="39" rx="3" fill="#d09a70"/>
+                <rect x="189" y="22" width="27" height="44" rx="3" fill="#743044"/>
+                <rect x="221" y="30" width="20" height="36" rx="3" fill="#b65c5b"/>
+                <rect x="246" y="19" width="32" height="47" rx="3" fill="#8e4b3d"/>
+                <rect x="283" y="27" width="30" height="39" rx="3" fill="#c58b69"/>
+                <rect x="48" y="76" width="28" height="40" rx="3" fill="#bd725d"/>
+                <rect x="81" y="82" width="20" height="34" rx="3" fill="#653044"/>
+                <rect x="106" y="74" width="31" height="42" rx="3" fill="#9e3f4a"/>
+                <rect x="142" y="79" width="23" height="37" rx="3" fill="#d09a70"/>
+                <rect x="170" y="73" width="30" height="43" rx="3" fill="#743044"/>
+                <rect x="205" y="80" width="22" height="36" rx="3" fill="#b65c5b"/>
+                <rect x="232" y="74" width="33" height="42" rx="3" fill="#8e4b3d"/>
+                <rect x="270" y="80" width="21" height="36" rx="3" fill="#d09a70"/>
+                <rect x="296" y="73" width="23" height="43" rx="3" fill="#9e3f4a"/>
+            </g>
+            <path d="M18 130 H342 L330 140 H30 Z" fill="url(#shelfWood)"/>
+            <g transform="translate(87 123)">
+                <path d="M0 14 Q40 -1 91 17 V57 Q43 40 0 55 Z" fill="url(#paper)" stroke="#d8b68f" stroke-width="2"/>
+                <path d="M91 17 Q141 -1 182 14 V55 Q137 40 91 57 Z" fill="#f8e8ce" stroke="#d8b68f" stroke-width="2"/>
+                <path d="M91 17 V57" stroke="#b98c6d" stroke-width="2"/>
+                <path d="M14 24 Q47 15 76 27 M14 34 Q48 25 76 37 M106 27 Q137 15 168 24 M106 37 Q137 25 168 34" fill="none" stroke="#c6a486" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 59 Q45 48 91 64 Q137 48 178 59" fill="none" stroke="#e4c5a2" stroke-width="4" stroke-linecap="round"/>
+            </g>
+        </svg>
 
         <ul class="brand-perks">
             <li>Búsqueda rápida por título, autor y categoría</li>
