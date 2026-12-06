@@ -1,15 +1,15 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Book;
-use App\\Models\\Reservation;
-use App\\Models\\Student;
-use App\\Models\\Teacher;
-use Illuminate\\Http\\Request;
-use PhpOffice\\PhpSpreadsheet\\Spreadsheet;
-use PhpOffice\\PhpSpreadsheet\\Writer\\Xlsx;
-use Symfony\\Component\\HttpFoundation\\StreamedResponse;
+use App\Models\Book;
+use App\Models\Reservation;
+use App\Models\Student;
+use App\Models\Teacher;
+use Illuminate\Http\Request;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
 {
