@@ -17,8 +17,10 @@ class ReservationController extends Controller
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = '%'.$request->q.'%';
-                $q->whereHas('student', fn ($s) => $s->where('cip', 'like', $term)->orWhere('first_name', 'like', $term)->orWhere('last_name', 'like', $term))
-                  ->orWhereHas('book', fn ($b) => $b->where('title', 'like', $term));
+                $q->where(function ($search) use ($term) {
+                    $search->whereHas('student', fn ($s) => $s->where('cip', 'like', $term)->orWhere('first_name', 'like', $term)->orWhere('last_name', 'like', $term))
+                        ->orWhereHas('book', fn ($b) => $b->where('title', 'like', $term));
+                });
             })->latest()->paginate(15)->withQueryString();
         return view('reservations.index', compact('reservations'));
     }
@@ -37,7 +39,8 @@ class ReservationController extends Controller
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        DB::transaction(function () use ($data) {
+        try {
+            DB::transaction(function () use ($data) {
             $book = Book::whereKey($data['book_id'])->lockForUpdate()->firstOrFail();
             if ($book->available_copies < 1) {
                 throw new \RuntimeException('El libro ya no tiene ejemplares disponibles.');
@@ -53,7 +56,10 @@ class ReservationController extends Controller
                 'notes' => $data['notes'] ?? null,
             ]);
             $book->decrement('available_copies');
-        });
+            });
+        } catch (\\RuntimeException $e) {
+            return back()->withInput()->withErrors(['book_id' => $e->getMessage()]);
+        }
 
         return redirect()->route('reservations.index')->with('success', 'Reserva registrada. Queda pendiente de aprobación.');
     }
@@ -61,7 +67,8 @@ class ReservationController extends Controller
     public function updateStatus(Request $request, Reservation $reservation)
     {
         $data = $request->validate(['status' => ['required', Rule::in(['aprobada', 'rechazada', 'activa', 'devuelta', 'cancelada'])]]);
-        DB::transaction(function () use ($reservation, $data) {
+        try {
+            DB::transaction(function () use ($reservation, $data) {
             $reservation = Reservation::whereKey($reservation->id)->lockForUpdate()->firstOrFail();
             $previous = $reservation->status;
             $next = $data['status'];
@@ -75,7 +82,10 @@ class ReservationController extends Controller
                 $book->decrement('available_copies');
             }
             $reservation->update(['status' => $next]);
-        });
+            });
+        } catch (\\RuntimeException $e) {
+            return back()->withErrors(['status' => $e->getMessage()]);
+        }
         return back()->with('success', 'Estado de la reserva actualizado.');
     }
 
