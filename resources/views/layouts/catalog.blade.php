@@ -318,6 +318,35 @@
             }
         }
 
+
+        .delete-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(35, 20, 20, .58);
+        }
+        .delete-modal-backdrop.is-open { display: flex; }
+        .delete-modal {
+            width: min(100%, 440px);
+            padding: 26px;
+            border-radius: 16px;
+            background: #fffaf3;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+        .delete-modal h2 { margin: 0 0 12px; color: #561C24; font-size: 1.25rem; }
+        .delete-modal p { margin: 0; color: #76565a; line-height: 1.55; }
+        .delete-modal-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:24px; }
+        .delete-modal-cancel, .delete-modal-confirm {
+            border:0; border-radius:9px; padding:10px 16px; font-weight:600; cursor:pointer;
+        }
+        .delete-modal-cancel { background:#C7B7A3; color:#561C24; }
+        .delete-modal-confirm { background:#b42332; color:white; }
+        .delete-modal-confirm:hover { background:#8f1725; }
+
         @stack('styles')
     </style>
 </head>
@@ -396,10 +425,99 @@
     </div>
 </header>
 
+
+<div class="delete-modal-backdrop" id="deleteConfirmModal" aria-hidden="true">
+    <section class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+        <h2 id="deleteConfirmTitle">¿Confirmar eliminación?</h2>
+        <p id="deleteConfirmMessage">¿Estás seguro de que deseas eliminar este registro?</p>
+        <div class="delete-modal-actions">
+            <button type="button" class="delete-modal-cancel" id="cancelDelete">Cancelar</button>
+            <button type="button" class="delete-modal-confirm" id="confirmDelete">Sí, eliminar</button>
+        </div>
+    </section>
+</div>
+
 <main class="page-container">
     @yield('content')
 </main>
 
 @stack('scripts')
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('deleteConfirmModal');
+    const title = document.getElementById('deleteConfirmTitle');
+    const message = document.getElementById('deleteConfirmMessage');
+    const cancel = document.getElementById('cancelDelete');
+    const confirm = document.getElementById('confirmDelete');
+    let pendingForm = null;
+
+    function isDeleteForm(form) {
+        if (!form) return false;
+        const override = form.querySelector('input[name="_method"]');
+        return (override ? override.value : form.method).toUpperCase() === 'DELETE';
+    }
+
+    function openModal(form, button) {
+        if (pendingForm === form) return;
+        pendingForm = form;
+        const row = form.closest('tr');
+        const itemName = row ? (row.cells[1]?.innerText || '').trim() : '';
+        const pageTitle = document.querySelector('.page-container h1')?.innerText.trim().toLowerCase() || '';
+        const singular = ({
+            'estudiantes':'estudiante', 'docentes':'docente', 'libros':'libro',
+            'categorías':'categoría', 'categorias':'categoría', 'roles':'rol',
+            'administración de roles':'rol', 'administracion de roles':'rol',
+            'permisos':'permiso', 'usuarios':'usuario', 'reservas':'reserva'
+        })[pageTitle] || 'registro';
+
+        title.textContent = button?.dataset.confirmTitle || ('¿Eliminar ' + singular + '?');
+        message.textContent = button?.dataset.confirmMessage ||
+            ('¿Estás seguro de que deseas eliminar' + (itemName ? ' a ' + itemName : ' este registro') + '?');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        cancel.focus();
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        pendingForm = null;
+    }
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('button[type="submit"], input[type="submit"]');
+        const form = button?.form;
+        if (!isDeleteForm(form)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        openModal(form, button);
+    }, true);
+
+    document.addEventListener('submit', function (event) {
+        if (!isDeleteForm(event.target)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        openModal(event.target, event.submitter);
+    }, true);
+
+    cancel.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeModal();
+    });
+    confirm.addEventListener('click', function () {
+        if (!pendingForm) return;
+        const form = pendingForm;
+        closeModal();
+        HTMLFormElement.prototype.submit.call(form);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+});
+</script>
+
 </body>
 </html>
