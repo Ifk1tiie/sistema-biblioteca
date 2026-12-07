@@ -2,12 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Contracts\PasswordHasher;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,12 +17,12 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-    public function run(): void
+    public function run(PasswordHasher $passwords): void
     {
         // 1) Permisos base del sistema
         $basePermissions = collect([
             'gestionar_usuarios' => 'Administrar usuarios del sistema',
-            'gestionar_roles'    => 'Administrar roles del sistema',
+            'gestionar_roles' => 'Administrar roles del sistema',
             'gestionar_permisos' => 'Administrar permisos del sistema',
         ])->map(fn ($description, $name) => Permission::firstOrCreate(
             ['name' => $name],
@@ -46,7 +47,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@biblioteca.local'],
             [
                 'name' => 'Admin',
-                'password' => Hash::make('Password123!'),
+                'password' => $passwords->hash(env('BIBLIOTECA_ADMIN_PASSWORD') ?: Str::random(48)),
             ]
         );
 
@@ -54,5 +55,10 @@ class DatabaseSeeder extends Seeder
 
         // 4) Cargar permisos, categorías y libros del catálogo
         $this->call(CatalogSeeder::class);
+        $this->call(StudentAccessSeeder::class);
+        $this->call(ProfessorAccessSeeder::class);
+        $this->call(ReservationAccessSeeder::class);
+        $this->call(InterlibraryAccessSeeder::class);
+        $this->call(BookSubmissionAccessSeeder::class);
     }
 }

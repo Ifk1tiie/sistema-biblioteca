@@ -216,8 +216,6 @@
             gap: 10px;
             align-items: center;
         }
-    </style>
-
         /* Tema visual Coffee: solo estilos */
         :root {
             --bg-page: #E8D8C4;
@@ -231,28 +229,31 @@
             --danger: #8f3540;
             --danger-hover: #6D2932;
             --success: #6D2932;
+            --sidebar-width: 245px;
         }
         body { background: #E8D8C4; color: #561C24; }
         .topbar {
-            position: fixed; inset: 0 auto 0 0; width: 245px; height: 100vh;
-            background: #561C24; border: 0; z-index: 50; overflow-y: auto;
+            position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width);
+            background: #561C24; border: 0; z-index: 50;
+            overflow-x: hidden; overflow-y: auto;
         }
         .topbar-inner {
-            height: 100%; max-width: none; margin: 0; padding: 26px 18px;
-            display: flex; flex-direction: column; align-items: stretch;
+            min-height: 100%; max-width: none; margin: 0; padding: 26px 18px;
+            display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch;
             justify-content: flex-start; gap: 24px;
         }
         .brand { color: #E8D8C4; font-size: 1.08rem; padding: 4px 8px 22px; border-bottom: 1px solid rgba(232,216,196,.2); }
         .brand-dot { background: #C7B7A3; box-shadow: 0 0 12px rgba(199,183,163,.55); }
-        .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
-        .nav-link { color: #E8D8C4; padding: 11px 13px; border-radius: 10px; }
+        .nav-links { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 7px; }
+        .nav-link { color: #E8D8C4; padding: 11px 13px; border-radius: 10px; overflow-wrap: anywhere; }
         .nav-link:hover, .nav-link.active { color: #561C24; background: #C7B7A3; }
         .user-area { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(232,216,196,.2); align-items: stretch; flex-direction: column; }
-        .user-pill { color: #E8D8C4; background: rgba(232,216,196,.12); border-radius: 9px; }
+        .user-pill { color: #E8D8C4; background: rgba(232,216,196,.12); border-radius: 9px; overflow-wrap: anywhere; }
         .btn-logout { color: #E8D8C4; border-color: rgba(232,216,196,.3); background: rgba(232,216,196,.1); }
         .btn-logout:hover { background: #6D2932; }
         .page-container {
-            max-width: none; width: calc(100% - 245px); margin: 0 0 0 245px;
+            min-width: 0; max-width: none;
+            width: calc(100% - var(--sidebar-width)); margin: 0 0 0 var(--sidebar-width);
             padding: 34px clamp(18px, 3vw, 44px) 48px;
         }
         .btn { background: #6D2932; color: #fffaf3; border-radius: 9px; }
@@ -294,17 +295,32 @@
         .page-container p { color: #76565a; }
         .page-container .table-wrap { border-radius: 12px; }
 
+        .module-filters {
+            display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px;
+            padding: 16px; margin-bottom: 18px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+        }
+        .module-filters label {
+            display: grid; gap: 5px; flex: 1 1 170px; min-width: 0; max-width: 280px;
+            font-size: .875rem; font-weight: 600;
+        }
+        .module-filters input, .module-filters select {
+            width: 100%; min-width: 0; min-height: 42px; padding: 8px 12px;
+            border: 1px solid var(--border); font: inherit; font-weight: 400;
+        }
+        .module-filter-actions { flex: 0 0 100%; }
+
         @media (max-width: 760px) {
-            .topbar { position: relative; width: 100%; height: auto; }
-            .topbar-inner { height: auto; padding: 16px; }
-            .nav-links { flex-direction: row; flex-wrap: wrap; }
+            .topbar { position: relative; width: 100%; max-height: 50vh; }
+            .topbar-inner { min-height: 0; padding: 16px; }
             .user-area { margin-top: 0; }
             .page-container { width: 100%; margin: 0; padding: 22px 14px 36px; }
         }
+    </style>
 
     @stack('styles')
 </head>
-<body>
+<body class="@yield('body-class')">
 @php
     $authUser = auth()->user();
     $navPermissions = $authUser
@@ -314,12 +330,12 @@
 
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="{{ route('dashboard') }}" class="brand">
+        <a href="{{ route(request()->routeIs('home') ? 'home' : 'dashboard') }}" class="brand">
             <span class="brand-dot"></span>
             <span>Biblioteca Digital</span>
         </a>
 
-        @auth
+        @if ($authUser && ! request()->routeIs('home'))
             <nav class="nav-links" aria-label="Navegación principal">
                 <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     Panel
@@ -343,6 +359,54 @@
                     </a>
                 @endif
 
+                @if ($navPermissions->contains('gestionar_estudiantes'))
+                    <a href="{{ route('students.index') }}" class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}">
+                        Estudiantes
+                    </a>
+                @endif
+
+                @if ($navPermissions->contains('gestionar_profesores'))
+                    <a href="{{ route('professors.index') }}" class="nav-link {{ request()->routeIs('professors.*') ? 'active' : '' }}">
+                        Profesores
+                    </a>
+                @endif
+
+                @if ($navPermissions->contains('reservar_libros'))
+                    <a href="{{ route('reservations.index') }}" class="nav-link {{ request()->routeIs('reservations.index', 'reservations.create') ? 'active' : '' }}">
+                        Mis reservas y préstamos
+                    </a>
+                @endif
+
+                @if ($navPermissions->contains('gestionar_reservas'))
+                    <a href="{{ route('reservations.manage') }}" class="nav-link {{ request()->routeIs('reservations.manage') ? 'active' : '' }}">
+                        Gestionar reservas y préstamos
+                    </a>
+                    <a href="{{ route('reports.reservations') }}" class="nav-link {{ request()->routeIs('reports.reservations*') ? 'active' : '' }}">
+                        Reporte de reservas
+                    </a>
+                    <a href="{{ route('reports.statistics') }}" class="nav-link {{ request()->routeIs('reports.statistics') ? 'active' : '' }}">
+                        Estadísticas de préstamos
+                    </a>
+                @endif
+
+                @if ($navPermissions->contains('gestionar_interbibliotecarios'))
+                    <a href="{{ route('interlibrary.index') }}" class="nav-link {{ request()->routeIs('interlibrary.*') ? 'active' : '' }}">
+                        Préstamos interbibliotecarios
+                    </a>
+                @endif
+
+                @if ($navPermissions->contains('solicitar_libros'))
+                    <a href="{{ route('book-submissions.index') }}" class="nav-link {{ request()->routeIs('book-submissions.index', 'book-submissions.create') ? 'active' : '' }}">
+                        Mis solicitudes de libros
+                    </a>
+                @endif
+
+                @if ($navPermissions->contains('gestionar_solicitudes_libros'))
+                    <a href="{{ route('book-submissions.manage') }}" class="nav-link {{ request()->routeIs('book-submissions.manage') ? 'active' : '' }}">
+                        Gestionar solicitudes de libros
+                    </a>
+                @endif
+
                 @if ($navPermissions->contains('gestionar_roles'))
                     <a href="{{ route('roles.index') }}" class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}">
                         Roles
@@ -363,7 +427,7 @@
                     <button type="submit" class="btn-logout">Cerrar sesión</button>
                 </form>
             </div>
-        @endauth
+        @endif
     </div>
 </header>
 

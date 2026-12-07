@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+
+# The public directory is the only HTTP entry point when Apache serves the project parent.
+RewriteRule !^public(?:/|$) - [F,L]

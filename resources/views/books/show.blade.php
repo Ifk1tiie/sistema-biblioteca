@@ -7,6 +7,12 @@
         <h1 style="margin:0; font-size:1.65rem;">{{ $book->title }}</h1>
         <div class="toolbar">
             <a href="{{ route('books.index') }}" class="btn btn-gray">Volver al catálogo</a>
+            @if ($book->isAvailable() && $navPermissions->contains('reservar_libros'))
+                <a href="{{ route('reservations.create', ['book_id' => $book->id]) }}" class="btn">Reservar libro</a>
+            @endif
+            @if (! $book->isAvailable() && $navPermissions->contains('solicitar_libros'))
+                <a href="{{ route('book-submissions.create', ['book_id' => $book->id]) }}" class="btn">Solicitar libro</a>
+            @endif
             @if ($navPermissions->contains('gestionar_libros'))
                 <a href="{{ route('books.edit', $book) }}" class="edit">Editar</a>
             @endif

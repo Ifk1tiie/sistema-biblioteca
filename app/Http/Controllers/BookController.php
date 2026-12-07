@@ -9,6 +9,7 @@ use App\Services\BookExportService;
 use App\Services\ImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -16,9 +17,7 @@ use Throwable;
 
 class BookController extends Controller
 {
-    public function __construct(private ImageService $images)
-    {
-    }
+    public function __construct(private ImageService $images) {}
 
     /** Listado con búsqueda (título, autor, tema) y filtros por categoría y disponibilidad. */
     public function index(Request $request): View
@@ -30,7 +29,7 @@ class BookController extends Controller
             ->withQueryString();
 
         return view('books.index', [
-            'books'      => $books,
+            'books' => $books,
             'categories' => Category::orderBy('name')->get(),
             'totalTitles' => Book::count(),
             'totalAvailable' => (int) Book::sum('available_copies'),
@@ -79,7 +78,7 @@ class BookController extends Controller
     public function edit(Book $book): View
     {
         return view('books.edit', [
-            'book'       => $book,
+            'book' => $book,
             'categories' => Category::orderBy('name')->get(),
         ]);
     }
@@ -88,16 +87,7 @@ class BookController extends Controller
     {
         $data = $request->safe()->except('image');
 
-        // Los ejemplares ya prestados no desaparecen: el total no puede ser menor a ellos.
-        $loaned = $book->loaned_copies;
-
-        if ($data['total_copies'] < $loaned) {
-            return back()->withInput()->withErrors([
-                'total_copies' => "No puedes poner menos de {$loaned} ejemplares: hay {$loaned} en préstamo/reserva.",
-            ]);
-        }
-
-        $data['available_copies'] = $data['total_copies'] - $loaned;
+        $newTotal = (int) $data['total_copies'];
 
         $imageData = [];
         $oldPaths = [$book->image_path, $book->thumbnail_path];
@@ -111,12 +101,27 @@ class BookController extends Controller
         }
 
         try {
-            $book->update($data + $imageData);
+            $updated = DB::transaction(function () use ($book, $data, $newTotal, $imageData): bool {
+                $query = Book::whereKey($book->id)->whereRaw('total_copies - available_copies <= ?', [$newTotal]);
+                $changed = $query->update([
+                    'available_copies' => DB::raw('available_copies + '.$newTotal.' - total_copies'),
+                ] + $data + $imageData);
+
+                return $changed === 1 || $query->exists();
+            }, 5);
         } catch (Throwable $e) {
             $this->images->delete($imageData['image_path'] ?? null, $imageData['thumbnail_path'] ?? null);
             report($e);
 
             return back()->withInput()->with('error', 'No se pudo actualizar el libro. Intenta nuevamente.');
+        }
+
+        if (! $updated) {
+            $this->images->delete($imageData['image_path'] ?? null, $imageData['thumbnail_path'] ?? null);
+
+            return back()->withInput()->withErrors([
+                'total_copies' => 'El total no puede ser menor que la cantidad de ejemplares no disponibles.',
+            ]);
         }
 
         // Se borra la imagen anterior solo si ya se guardó la nueva.
@@ -130,12 +135,10 @@ class BookController extends Controller
     /** "Baja" lógica del libro (SoftDelete): se conserva el historial de reservas. */
     public function destroy(Book $book): RedirectResponse
     {
-        if ($book->loaned_copies > 0) {
+        if (Book::whereKey($book->id)->whereColumn('available_copies', 'total_copies')->delete() !== 1) {
             return redirect()->route('books.index')
                 ->with('error', 'No se puede dar de baja el libro: tiene ejemplares reservados o prestados.');
         }
-
-        $book->delete();
 
         return redirect()->route('books.index')->with('success', 'Libro dado de baja correctamente.');
     }
@@ -161,9 +164,9 @@ class BookController extends Controller
     private function filters(Request $request): array
     {
         return $request->validate([
-            'q'            => ['nullable', 'string', 'max:100'],
-            'field'        => ['nullable', 'in:todos,titulo,autor,tema'],
-            'category_id'  => ['nullable', 'integer'],
+            'q' => ['nullable', 'string', 'max:100'],
+            'field' => ['nullable', 'in:todos,titulo,autor,tema'],
+            'category_id' => ['nullable', 'integer'],
             'availability' => ['nullable', 'in:disponible,no_disponible'],
         ]);
     }

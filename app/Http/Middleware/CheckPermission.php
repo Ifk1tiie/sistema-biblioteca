@@ -12,17 +12,11 @@ class CheckPermission
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             return redirect()->route('login');
         }
 
-        $hasPermission = $user->roles()
-            ->whereHas('permissions', function ($query) use ($permission) {
-                $query->where('name', $permission);
-            })
-            ->exists();
-
-        if (!$hasPermission) {
+        if (! $user->hasPermission($permission)) {
             abort(403, 'No tienes permiso para realizar esta acción.');
         }
 

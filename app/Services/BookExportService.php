@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Collection;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
@@ -13,7 +14,7 @@ class BookExportService
 {
     public function download(Collection $books, string $filename = 'libros.xlsx'): StreamedResponse
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Libros');
 
@@ -53,9 +54,9 @@ class BookExportService
             $total = (int) ($book->total_copies ?? 0);
             $statusText = $available > 0 ? 'Disponible' : 'No disponible';
 
-            $sheet->setCellValue("A{$row}", (string) $book->title);
-            $sheet->setCellValue("B{$row}", (string) $book->author);
-            $sheet->setCellValue("C{$row}", (string) ($book->category->name ?? 'Sin categoría'));
+            $sheet->setCellValueExplicit("A{$row}", (string) $book->title, DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("B{$row}", (string) $book->author, DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit("C{$row}", (string) ($book->category->name ?? 'Sin categoría'), DataType::TYPE_STRING);
             $sheet->setCellValue("D{$row}", (float) ($book->cost ?? 0));
             $sheet->setCellValue("E{$row}", $statusText);
             $sheet->setCellValue("F{$row}", "{$available} / {$total}");

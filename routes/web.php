@@ -2,9 +2,15 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BookRequestSubmissionController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\InterlibraryLoanController;
+use App\Http\Controllers\LibraryReportController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ProfessorController;
+use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
 use App\Models\Book;
 use App\Models\Category;
@@ -13,11 +19,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
-});
+Route::view('/', 'home')->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -70,6 +72,49 @@ Route::middleware('auth')->group(function () {
     Route::resource('users', UserController::class)
         ->except(['show'])
         ->middleware('permission:gestionar_usuarios');
+
+    Route::resource('students', StudentController::class)
+        ->middleware('permission:gestionar_estudiantes');
+
+    Route::resource('professors', ProfessorController::class)
+        ->middleware('permission:gestionar_profesores');
+
+    Route::prefix('reservations')->name('reservations.')->controller(ReservationController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::get('/manage', 'manage')->name('manage');
+        Route::get('/{reservation}/signature', 'signature')->name('signature');
+        Route::post('/', 'store')->name('store');
+        Route::post('/{reservation}/lend', 'lend')->name('lend');
+        Route::post('/{reservation}/return', 'returnBook')->name('return');
+        Route::post('/{reservation}/cancel', 'cancel')->name('cancel');
+    });
+
+    Route::prefix('reports')->name('reports.')->middleware('permission:gestionar_reservas')
+        ->controller(LibraryReportController::class)->group(function () {
+            Route::get('/reservations', 'reservations')->name('reservations');
+            Route::get('/reservations/export', 'export')->name('reservations.export');
+            Route::get('/statistics', 'statistics')->name('statistics');
+        });
+
+    Route::prefix('book-requests')->name('book-submissions.')->controller(BookRequestSubmissionController::class)->group(function () {
+        Route::middleware('permission:solicitar_libros')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+        });
+
+        Route::middleware('permission:gestionar_solicitudes_libros')->group(function () {
+            Route::get('/manage', 'manage')->name('manage');
+            Route::patch('/{submission}/review', 'review')->name('review');
+        });
+    });
+
+    Route::middleware('permission:gestionar_interbibliotecarios')->group(function () {
+        Route::resource('interlibrary', InterlibraryLoanController::class)->except('destroy');
+        Route::patch('/interlibrary/{interlibrary}/status', [InterlibraryLoanController::class, 'transition'])
+            ->name('interlibrary.status');
+    });
 
     Route::resource('roles', RoleController::class)
         ->except(['show'])

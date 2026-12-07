@@ -14,6 +14,30 @@
     </div>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        @if ($permissions->contains('gestionar_estudiantes'))
+            <a href="{{ route('students.index') }}" class="btn">Administrar estudiantes</a>
+        @endif
+
+        @if ($permissions->contains('gestionar_profesores'))
+            <a href="{{ route('professors.index') }}" class="btn">Administrar profesores</a>
+        @endif
+
+        @if ($permissions->contains('gestionar_reservas'))
+            <a href="{{ route('reservations.manage') }}" class="btn">Gestionar reservas y préstamos</a>
+            <a href="{{ route('reports.reservations') }}" class="btn">Reporte de reservas</a>
+            <a href="{{ route('reports.statistics') }}" class="btn">Estadísticas</a>
+        @elseif ($permissions->contains('reservar_libros'))
+            <a href="{{ route('reservations.index') }}" class="btn">Mis reservas y préstamos</a>
+        @endif
+        @if ($permissions->contains('gestionar_interbibliotecarios'))
+            <a href="{{ route('interlibrary.index') }}" class="btn">Préstamos interbibliotecarios</a>
+        @endif
+        @if ($permissions->contains('gestionar_solicitudes_libros'))
+            <a href="{{ route('book-submissions.manage') }}" class="btn">Gestionar solicitudes de libros</a>
+        @elseif ($permissions->contains('solicitar_libros'))
+            <a href="{{ route('book-submissions.index') }}" class="btn">Mis solicitudes de libros</a>
+        @endif
+
         <a href="{{ route('books.index') }}" class="btn">Ver catálogo de libros</a>
         @if ($permissions->contains('gestionar_libros'))
             <a href="{{ route('books.create') }}" class="btn" style="background:#059669;">+ Registrar libro</a>

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
 use App\Models\Permission;
+use App\Models\Role;
+use App\Services\ApplicationDatabase;
 use Illuminate\Http\Request;
 
 class RoleController extends Controller
 {
+    public function __construct(private ApplicationDatabase $database) {}
+
     public function index()
     {
         $roles = Role::with('permissions')->latest()->paginate(10);
@@ -31,12 +34,13 @@ class RoleController extends Controller
             'permissions.*' => ['exists:permissions,id'],
         ]);
 
-        $role = Role::create([
-            'name' => $validated['name'],
-            'description' => $validated['description'] ?? null,
-        ]);
-
-        $role->permissions()->sync($validated['permissions'] ?? []);
+        $this->database->transaction(function () use ($validated): void {
+            $role = Role::create([
+                'name' => $validated['name'],
+                'description' => $validated['description'] ?? null,
+            ]);
+            $role->permissions()->sync($validated['permissions'] ?? []);
+        });
 
         return redirect()
             ->route('roles.index')
@@ -55,18 +59,19 @@ class RoleController extends Controller
     public function update(Request $request, Role $role)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:100', 'unique:roles,name,' . $role->id],
+            'name' => ['required', 'string', 'max:100', 'unique:roles,name,'.$role->id],
             'description' => ['nullable', 'string'],
             'permissions' => ['nullable', 'array'],
             'permissions.*' => ['exists:permissions,id'],
         ]);
 
-        $role->update([
-            'name' => $validated['name'],
-            'description' => $validated['description'] ?? null,
-        ]);
-
-        $role->permissions()->sync($validated['permissions'] ?? []);
+        $this->database->transaction(function () use ($role, $validated): void {
+            $role->update([
+                'name' => $validated['name'],
+                'description' => $validated['description'] ?? null,
+            ]);
+            $role->permissions()->sync($validated['permissions'] ?? []);
+        });
 
         return redirect()
             ->route('roles.index')

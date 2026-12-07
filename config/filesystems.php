@@ -30,6 +30,13 @@ return [
 
     'disks' => [
 
+        'signing' => [
+            'driver' => 'local',
+            'root' => storage_path('app/signing'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
