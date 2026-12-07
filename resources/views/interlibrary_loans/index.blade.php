@@ -9,9 +9,11 @@
             <p>Consulta y administra las solicitudes de libros a otras bibliotecas.</p>
         </div>
 
-        <a href="{{ route('interlibrary-loans.create') }}" class="btn-primary">
-            + Nueva solicitud
-        </a>
+        @if(!$isAdmin)
+            <a href="{{ route('interlibrary-loans.create') }}" class="btn-primary">
+                + Nueva solicitud
+            </a>
+        @endif
     </div>
 
     @if(session('success'))
