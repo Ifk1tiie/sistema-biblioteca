@@ -318,7 +318,6 @@
             }
         }
 
-
         .delete-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -329,7 +328,11 @@
             padding: 20px;
             background: rgba(35, 20, 20, .58);
         }
-        .delete-modal-backdrop.is-open { display: flex; }
+
+        .delete-modal-backdrop.is-open {
+            display: flex;
+        }
+
         .delete-modal {
             width: min(100%, 440px);
             padding: 26px;
@@ -337,15 +340,49 @@
             background: #fffaf3;
             box-shadow: 0 20px 60px rgba(0,0,0,.25);
         }
-        .delete-modal h2 { margin: 0 0 12px; color: #561C24; font-size: 1.25rem; }
-        .delete-modal p { margin: 0; color: #76565a; line-height: 1.55; }
-        .delete-modal-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:24px; }
-        .delete-modal-cancel, .delete-modal-confirm {
-            border:0; border-radius:9px; padding:10px 16px; font-weight:600; cursor:pointer;
+
+        .delete-modal h2 {
+            margin: 0 0 12px;
+            color: #561C24;
+            font-size: 1.25rem;
         }
-        .delete-modal-cancel { background:#C7B7A3; color:#561C24; }
-        .delete-modal-confirm { background:#b42332; color:white; }
-        .delete-modal-confirm:hover { background:#8f1725; }
+
+        .delete-modal p {
+            margin: 0;
+            color: #76565a;
+            line-height: 1.55;
+        }
+
+        .delete-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .delete-modal-cancel,
+        .delete-modal-confirm {
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .delete-modal-cancel {
+            background: #C7B7A3;
+            color: #561C24;
+        }
+
+        .delete-modal-confirm {
+            background: #b42332;
+            color: white;
+        }
+
+        .delete-modal-confirm:hover {
+            background: #8f1725;
+        }
 
         @stack('styles')
     </style>
@@ -369,53 +406,104 @@
 
         @auth
             <nav class="nav-links" aria-label="Navegación principal">
-                <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">Panel</a>
+
+                <a href="{{ route('dashboard') }}"
+                   class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    Panel
+                </a>
 
                 @if ($navPermissions->contains('ver_libros'))
-                    <a href="{{ route('books.index') }}" class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}">Catálogo</a>
+                    <a href="{{ route('books.index') }}"
+                       class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}">
+                        Catálogo
+                    </a>
                 @endif
 
                 @if ($linkedStudent)
-                    <a href="{{ route('student.reservations.index') }}" class="nav-link {{ request()->routeIs('student.reservations.*') ? 'active' : '' }}">Mis reservas</a>
+                    <a href="{{ route('student.reservations.index') }}"
+                       class="nav-link {{ request()->routeIs('student.reservations.*') ? 'active' : '' }}">
+                        Mis reservas
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_categorias'))
-                    <a href="{{ route('categories.index') }}" class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">Categorías</a>
+                    <a href="{{ route('categories.index') }}"
+                       class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                        Categorías
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_estudiantes'))
-                    <a href="{{ route('students.index') }}" class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}">Estudiantes</a>
+                    <a href="{{ route('students.index') }}"
+                       class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}">
+                        Estudiantes
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_docentes'))
-                    <a href="{{ route('teachers.index') }}" class="nav-link {{ request()->routeIs('teachers.*') ? 'active' : '' }}">Docentes</a>
+                    <a href="{{ route('teachers.index') }}"
+                       class="nav-link {{ request()->routeIs('teachers.*') ? 'active' : '' }}">
+                        Docentes
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_reservas'))
-                    <a href="{{ route('reservations.index') }}" class="nav-link {{ request()->routeIs('reservations.*') ? 'active' : '' }}">Reservas</a>
+                    <a href="{{ route('reservations.index') }}"
+                       class="nav-link {{ request()->routeIs('reservations.*') ? 'active' : '' }}">
+                        Reservas
+                    </a>
                 @endif
 
-                <a href="{{ route('book-requests.index') }}" class="nav-link {{ request()->routeIs('book-requests.*') ? 'active' : '' }}">Solicitar libro</a>
+                <a href="{{ route('book-requests.index') }}"
+                   class="nav-link {{ request()->routeIs('book-requests.*') ? 'active' : '' }}">
+                    Solicitar libro
+                </a>
+
+                <a href="{{ route('interlibrary-loans.index') }}"
+                   class="nav-link {{ request()->routeIs('interlibrary-loans.*') ? 'active' : '' }}">
+                    Préstamos interbibliotecarios
+                </a>
+
+                @if ($navPermissions->contains('gestionar_prestamos_interbibliotecarios'))
+                    <a href="{{ route('external-libraries.index') }}"
+                       class="nav-link {{ request()->routeIs('external-libraries.*') ? 'active' : '' }}">
+                        Bibliotecas externas
+                    </a>
+                @endif
 
                 @if ($navPermissions->contains('ver_reportes'))
-                    <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">Reportes</a>
+                    <a href="{{ route('reports.index') }}"
+                       class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+                        Reportes
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_usuarios'))
-                    <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">Usuarios</a>
+                    <a href="{{ route('users.index') }}"
+                       class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                        Usuarios
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_roles'))
-                    <a href="{{ route('roles.index') }}" class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}">Roles</a>
+                    <a href="{{ route('roles.index') }}"
+                       class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}">
+                        Roles
+                    </a>
                 @endif
 
                 @if ($navPermissions->contains('gestionar_permisos'))
-                    <a href="{{ route('permissions.index') }}" class="nav-link {{ request()->routeIs('permissions.*') ? 'active' : '' }}">Permisos</a>
+                    <a href="{{ route('permissions.index') }}"
+                       class="nav-link {{ request()->routeIs('permissions.*') ? 'active' : '' }}">
+                        Permisos
+                    </a>
                 @endif
+
             </nav>
 
             <div class="user-area">
                 <span class="user-pill">{{ $authUser->name }}</span>
+
                 <form method="POST" action="{{ route('logout') }}" style="margin:0;">
                     @csrf
                     <button type="submit" class="btn-logout">Cerrar sesión</button>
@@ -425,14 +513,19 @@
     </div>
 </header>
 
-
 <div class="delete-modal-backdrop" id="deleteConfirmModal" aria-hidden="true">
     <section class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
         <h2 id="deleteConfirmTitle">¿Confirmar eliminación?</h2>
         <p id="deleteConfirmMessage">¿Estás seguro de que deseas eliminar este registro?</p>
+
         <div class="delete-modal-actions">
-            <button type="button" class="delete-modal-cancel" id="cancelDelete">Cancelar</button>
-            <button type="button" class="delete-modal-confirm" id="confirmDelete">Sí, eliminar</button>
+            <button type="button" class="delete-modal-cancel" id="cancelDelete">
+                Cancelar
+            </button>
+
+            <button type="button" class="delete-modal-confirm" id="confirmDelete">
+                Sí, eliminar
+            </button>
         </div>
     </section>
 </div>
@@ -454,26 +547,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function isDeleteForm(form) {
         if (!form) return false;
+
         const override = form.querySelector('input[name="_method"]');
+
         return (override ? override.value : form.method).toUpperCase() === 'DELETE';
     }
 
     function openModal(form, button) {
         if (pendingForm === form) return;
+
         pendingForm = form;
+
         const row = form.closest('tr');
         const itemName = row ? (row.cells[1]?.innerText || '').trim() : '';
         const pageTitle = document.querySelector('.page-container h1')?.innerText.trim().toLowerCase() || '';
+
         const singular = ({
-            'estudiantes':'estudiante', 'docentes':'docente', 'libros':'libro',
-            'categorías':'categoría', 'categorias':'categoría', 'roles':'rol',
-            'administración de roles':'rol', 'administracion de roles':'rol',
-            'permisos':'permiso', 'usuarios':'usuario', 'reservas':'reserva'
+            'estudiantes': 'estudiante',
+            'docentes': 'docente',
+            'libros': 'libro',
+            'categorías': 'categoría',
+            'categorias': 'categoría',
+            'roles': 'rol',
+            'administración de roles': 'rol',
+            'administracion de roles': 'rol',
+            'permisos': 'permiso',
+            'usuarios': 'usuario',
+            'reservas': 'reserva'
         })[pageTitle] || 'registro';
 
         title.textContent = button?.dataset.confirmTitle || ('¿Eliminar ' + singular + '?');
+
         message.textContent = button?.dataset.confirmMessage ||
             ('¿Estás seguro de que deseas eliminar' + (itemName ? ' a ' + itemName : ' este registro') + '?');
+
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         cancel.focus();
@@ -488,33 +595,46 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (event) {
         const button = event.target.closest('button[type="submit"], input[type="submit"]');
         const form = button?.form;
+
         if (!isDeleteForm(form)) return;
+
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();
+
         openModal(form, button);
     }, true);
 
     document.addEventListener('submit', function (event) {
         if (!isDeleteForm(event.target)) return;
+
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();
+
         openModal(event.target, event.submitter);
     }, true);
 
     cancel.addEventListener('click', closeModal);
+
     modal.addEventListener('click', function (event) {
         if (event.target === modal) closeModal();
     });
+
     confirm.addEventListener('click', function () {
         if (!pendingForm) return;
+
         const form = pendingForm;
+
         closeModal();
+
         HTMLFormElement.prototype.submit.call(form);
     });
+
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeModal();
+        }
     });
 });
 </script>

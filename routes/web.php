@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\BookRequestController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ExternalLibraryController;
+use App\Http\Controllers\InterlibraryLoanController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReservationController;
@@ -44,13 +46,20 @@ Route::middleware('auth')->group(function () {
         $user = auth()->user();
         $permissions = $user->roles()->with('permissions')->get()->pluck('permissions')->flatten()->pluck('name')->unique();
         $isAdmin = $user->roles()->whereRaw('LOWER(name) IN (?, ?)', ['admin', 'administrador'])->exists() || $permissions->contains('gestionar_usuarios');
+
         return view('dashboard', [
-            'isAdmin' => $isAdmin, 'permissions' => $permissions,
+            'isAdmin' => $isAdmin,
+            'permissions' => $permissions,
             'stats' => [
-                'books_count' => Book::count(), 'total_copies' => (int) Book::sum('total_copies'),
-                'available_copies' => (int) Book::sum('available_copies'), 'categories_count' => Category::count(),
-                'users_count' => User::count(), 'roles_count' => Role::count(), 'permissions_count' => Permission::count(),
-                'students_count' => Student::count(), 'teachers_count' => Teacher::count(),
+                'books_count' => Book::count(),
+                'total_copies' => (int) Book::sum('total_copies'),
+                'available_copies' => (int) Book::sum('available_copies'),
+                'categories_count' => Category::count(),
+                'users_count' => User::count(),
+                'roles_count' => Role::count(),
+                'permissions_count' => Permission::count(),
+                'students_count' => Student::count(),
+                'teachers_count' => Teacher::count(),
                 'reservations_count' => Reservation::count(),
             ],
             'lowStockBooks' => Book::with('category')->orderBy('available_copies')->take(6)->get(),
@@ -61,6 +70,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('roles', RoleController::class)->except(['show'])->middleware('permission:gestionar_roles');
     Route::resource('permissions', PermissionController::class)->except(['show'])->middleware('permission:gestionar_permisos');
     Route::resource('categories', CategoryController::class)->except(['show'])->middleware('permission:gestionar_categorias');
+
     Route::resource('books', BookController::class)->except(['index', 'show'])->middleware('permission:gestionar_libros');
     Route::get('books/export', [BookController::class, 'export'])->middleware('permission:ver_libros')->name('books.export');
     Route::resource('books', BookController::class)->only(['index', 'show'])->middleware('permission:ver_libros');
@@ -79,6 +89,24 @@ Route::middleware('auth')->group(function () {
     Route::get('book-requests/create', [BookRequestController::class, 'create'])->name('book-requests.create');
     Route::post('book-requests', [BookRequestController::class, 'store'])->name('book-requests.store');
     Route::patch('book-requests/{bookRequest}', [BookRequestController::class, 'update'])->middleware('permission:gestionar_solicitudes')->name('book-requests.update');
+
+    // Préstamos interbibliotecarios
+    Route::resource('external-libraries', ExternalLibraryController::class)
+        ->except(['show'])
+        ->middleware('permission:gestionar_prestamos_interbibliotecarios');
+
+    Route::get('interlibrary-loans', [InterlibraryLoanController::class, 'index'])
+        ->name('interlibrary-loans.index');
+
+    Route::get('interlibrary-loans/create', [InterlibraryLoanController::class, 'create'])
+        ->name('interlibrary-loans.create');
+
+    Route::post('interlibrary-loans', [InterlibraryLoanController::class, 'store'])
+        ->name('interlibrary-loans.store');
+
+    Route::patch('interlibrary-loans/{interlibraryLoan}', [InterlibraryLoanController::class, 'update'])
+        ->middleware('permission:gestionar_prestamos_interbibliotecarios')
+        ->name('interlibrary-loans.update');
 
     Route::get('reports', [ReportController::class, 'index'])->middleware('permission:ver_reportes')->name('reports.index');
     Route::get('reports/export', [ReportController::class, 'export'])->middleware('permission:ver_reportes')->name('reports.export');
